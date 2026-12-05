@@ -4,6 +4,8 @@ Daily time limits for Instagram Reels and YouTube Shorts on Android, based on
 [AwayDoomscrollin' v1.5.1](https://github.com/ResolveCommunity/AwayDoomscrollin/tree/v1.5.1)
 by Resolve Community.
 
+[![Download Android APK](https://img.shields.io/badge/Download-Android_APK-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ikimodev/AntiDoomscroll/releases/download/preview-0.1.0/AntiDoomscroll-0.1.0-debug.apk)
+
 ## Daily timers
 
 1. Enable Accessibility protection and turn on Instagram or YouTube protection.
@@ -68,9 +70,9 @@ and the notification leads to Autostart.
 
 ## Installation
 
-Requires Android 8.0 or newer. Build the debug APK from source for local
-testing. AntiDoomscroll uses its own application ID and can be installed
-alongside AwayDoomscrollin'.
+Requires Android 8.0 or newer. Use the download button above to install the
+preview APK, or build the debug APK from source. AntiDoomscroll uses its own
+application ID and can be installed alongside AwayDoomscrollin'.
 
 ### Turning on accessibility for an APK installed outside a store
 
