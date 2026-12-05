@@ -5,7 +5,8 @@
     <string name="short_video_timer_shorts">Minuteur quotidien des Shorts</string>
     <string name="short_video_timer_description">Choisissez de 1 à 1 440 minutes par jour. Le temps est compté quand le lecteur est ouvert et que l’application est au premier plan. Le compteur est réinitialisé à minuit, heure locale.</string>
     <string name="short_video_timer_minutes">Minutes par jour</string>
-    <string name="short_video_timer_remaining">Il reste %1$d min sur %2$d aujourd’hui</string>
+    <string name="short_video_timer_remaining">Il reste %1$s sur %2$d min aujourd’hui</string>
+    <string name="short_video_timer_needs_accessibility">Minuteur en pause. Activez la protection via Accessibilité pour compter le temps.</string>
     <string name="short_video_timer_reached">Limite quotidienne atteinte</string>
     <string name="short_video_timer_save">Enregistrer</string>
     <string name="accessibility_service_description">AntiDoomscroll analyse sur votre appareil les textes et libellés d\'accessibilité, les identifiants de vues, les changements de fenêtre, les appuis et les défilements afin de reconnaître les fils et les vidéos courtes protégés dans Instagram, TikTok et YouTube. Il peut masquer certains contenus dans Instagram et YouTube et effectuer, selon des règles précises, des actions de retour, d\'appui et de défilement sur les écrans protégés. Les informations à l\'écran sont traitées uniquement sur votre appareil et ne sont jamais envoyées à un serveur. Le texte affiché n\'est pas enregistré ; un court journal de dépannage reste sur l\'appareil uniquement si vous l\'activez dans À propos. Le partage facultatif des données d\'utilisation est un choix distinct. Les changements d\'interface des autres applications peuvent affecter la détection.</string>

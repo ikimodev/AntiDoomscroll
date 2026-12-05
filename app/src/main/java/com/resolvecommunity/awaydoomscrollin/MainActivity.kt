@@ -6398,7 +6398,7 @@ private fun XiaomiAutostartReminder() {
 @Composable
 fun ModesAndAppsScreen(
     prefs: android.content.SharedPreferences,
-    @Suppress("UNUSED_PARAMETER") onRequestAccessibility: () -> Unit
+    onRequestAccessibility: () -> Unit
 ) {
     val context = LocalContext.current
     val isEn = getAppLanguage(prefs) != "tr"
@@ -6639,6 +6639,7 @@ fun ModesAndAppsScreen(
         BorderlessTargetAppsList(
             isEn = isEn,
             isProtectionRunning = isProtectionRunning,
+            onRequestAccessibility = onRequestAccessibility,
             isInstagramEnabled = isInstagramEnabled,
             isTiktokEnabled = isTiktokEnabled,
             isYoutubeEnabled = isYoutubeEnabled,
@@ -6692,6 +6693,7 @@ fun ModesAndAppsScreen(
 fun BorderlessTargetAppsList(
     isEn: Boolean,
     isProtectionRunning: Boolean,
+    onRequestAccessibility: () -> Unit,
     isInstagramEnabled: Boolean,
     isTiktokEnabled: Boolean,
     isYoutubeEnabled: Boolean,
@@ -6738,7 +6740,10 @@ fun BorderlessTargetAppsList(
                     isInstagramSettingsOpen, onInstagramSettingsClick, Color(0xFFE1306C)) {
                     InstagramModeSettingsCard(isEn, instagramMode, onInstagramModeChange)
                 }
-                ShortVideoTimerSettings(ProtectedApp.INSTAGRAM, Color(0xFFE1306C))
+                ShortVideoTimerSettings(
+                    ProtectedApp.INSTAGRAM, Color(0xFFE1306C),
+                    isProtectionRunning, onRequestAccessibility
+                )
                 InstagramOpenInMessagesRow(isEn)
             }
         }
@@ -6780,7 +6785,10 @@ fun BorderlessTargetAppsList(
                         onModeChange = onYoutubeModeChange
                     )
                 }
-                ShortVideoTimerSettings(ProtectedApp.YOUTUBE, Color(0xFFFF5555))
+                ShortVideoTimerSettings(
+                    ProtectedApp.YOUTUBE, Color(0xFFFF5555),
+                    isProtectionRunning, onRequestAccessibility
+                )
             }
         }
 

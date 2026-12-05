@@ -5,7 +5,8 @@
     <string name="short_video_timer_shorts">Timer giornaliero per Shorts</string>
     <string name="short_video_timer_description">Scegli da 1 a 1.440 minuti al giorno. Il tempo viene conteggiato quando il lettore è aperto e l’app è in primo piano. Il limite si azzera a mezzanotte, ora locale.</string>
     <string name="short_video_timer_minutes">Minuti al giorno</string>
-    <string name="short_video_timer_remaining">Oggi restano %1$d min su %2$d</string>
+    <string name="short_video_timer_remaining">Oggi restano %1$s su %2$d min</string>
+    <string name="short_video_timer_needs_accessibility">Timer in pausa. Attiva la protezione di Accessibilità per conteggiare il tempo.</string>
     <string name="short_video_timer_reached">Limite giornaliero raggiunto</string>
     <string name="short_video_timer_save">Salva</string>
     <string name="accessibility_service_description">AntiDoomscroll esamina sul tuo dispositivo testi ed etichette di accessibilità, identificatori delle viste, cambi di finestra, tocchi e scorrimenti per riconoscere i feed e i video brevi protetti in Instagram, TikTok e YouTube. Può coprire alcuni contenuti in Instagram e YouTube ed eseguire sulle schermate protette azioni specifiche di Indietro, tocco e scorrimento basate su regole. Le informazioni sullo schermo vengono elaborate solo sul tuo dispositivo e non vengono mai inviate a un server. Il testo sullo schermo non viene salvato; un breve registro di diagnostica resta sul dispositivo solo se lo attivi in Info. La condivisione facoltativa dei dati di utilizzo è una scelta separata. Le modifiche all\'interfaccia di altre app possono influire sul rilevamento.</string>

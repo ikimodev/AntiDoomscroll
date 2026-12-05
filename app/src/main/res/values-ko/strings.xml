@@ -5,7 +5,8 @@
     <string name="short_video_timer_shorts">쇼츠 일일 타이머</string>
     <string name="short_video_timer_description">하루에 1~1,440분을 설정하세요. 앱을 사용 중이고 동영상 화면이 열려 있을 때 시간이 차감돼요. 현지 시간 자정에 초기화돼요.</string>
     <string name="short_video_timer_minutes">하루 이용 시간(분)</string>
-    <string name="short_video_timer_remaining">오늘 %2$d분 중 %1$d분 남음</string>
+    <string name="short_video_timer_remaining">오늘 %2$d분 중 %1$s 남음</string>
+    <string name="short_video_timer_needs_accessibility">타이머가 일시 중지됐어요. 시간을 측정하려면 접근성 보호를 켜세요.</string>
     <string name="short_video_timer_reached">일일 한도에 도달했어요</string>
     <string name="short_video_timer_save">저장</string>
     <string name="accessibility_service_description">AntiDoomscroll은 Instagram, TikTok, YouTube에서 보호할 피드와 짧은 동영상을 알아보기 위해 기기에서 접근성 텍스트와 라벨, 뷰 식별자, 창 변화, 탭과 스크롤 이벤트를 살펴봐요. Instagram과 YouTube에서는 가림막을 띄울 수 있고, 보호 대상 화면에서는 정해진 규칙에 따라 뒤로 가기, 탭, 스크롤 동작을 실행해요. 화면 정보는 기기 안에서만 처리되고 서버로 전송되지 않아요. 화면의 텍스트는 저장하지 않으며, 짧은 문제 해결 기록은 정보 메뉴에서 직접 켠 경우에만 기기에 남아요. 선택 사항인 사용 데이터 공유는 별도로 정할 수 있어요. 다른 앱의 화면 구성이 바뀌면 감지에 영향을 줄 수 있어요.</string>

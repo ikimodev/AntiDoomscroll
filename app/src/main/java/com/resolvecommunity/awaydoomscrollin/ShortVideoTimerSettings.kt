@@ -35,7 +35,12 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
 @Composable
-internal fun ShortVideoTimerSettings(app: ProtectedApp, accent: Color) {
+internal fun ShortVideoTimerSettings(
+    app: ProtectedApp,
+    accent: Color,
+    isProtectionRunning: Boolean,
+    onRequestAccessibility: () -> Unit
+) {
     val context = LocalContext.current
     val prefs = remember(context) {
         context.getSharedPreferences(ProtectionPreferences.PREFS_NAME, Context.MODE_PRIVATE)
@@ -84,11 +89,17 @@ internal fun ShortVideoTimerSettings(app: ProtectedApp, accent: Color) {
             null -> AppText.get(R.string.main_off)
             0L -> AppText.get(R.string.short_video_timer_reached)
             else -> {
-                val left = ((time - 1L) / DailyShortVideoTimer.MILLIS_PER_MINUTE + 1L).toInt()
+                val seconds = (time + 999L) / 1_000L
+                val left = String.format(AppText.locale(AppText.language()), "%d:%02d", seconds / 60L, seconds % 60L)
                 AppText.get(R.string.short_video_timer_remaining, left, minutes)
             }
         }
         Text(status, color = accent, fontSize = 11.sp, lineHeight = 15.sp)
+        if (minutes > 0 && !isProtectionRunning) {
+            Text(AppText.get(R.string.short_video_timer_needs_accessibility),
+                color = Color(0xFFFFB703), fontSize = 11.sp, lineHeight = 15.sp)
+            TextButton(onClick = onRequestAccessibility) { Text(AppText.get(R.string.main_open_settings)) }
+        }
     }
 
     if (editing) {

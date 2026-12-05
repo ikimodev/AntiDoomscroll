@@ -15,17 +15,21 @@ by Resolve Community.
 Each timer counts time in its short-video viewer while the app is in the
 foreground. Usage is stored on the device and resets at local midnight. When
 time runs out, AntiDoomscroll blocks the short-video tab and exits detected
-short-video viewers. An enabled timer takes precedence over the selected
-mode for Reels or Shorts. Turning the timer off restores that mode's usual
-short-video protection. TikTok keeps its existing protection.
+short-video viewers. The timer keeps regular feeds, browsing and messages
+available. Turning the timer off restores the selected baseline protection
+mode. TikTok keeps its existing protection.
+
+The Android Accessibility protection service must be active in the background.
+You can close the AntiDoomscroll screen. If the service stops, the timer
+settings show a paused message and a link to Accessibility settings.
 
 The timers and other protection features rely on accessibility information.
 Updates to the apps, Android, or the phone's software can affect detection.
 
 ## What it covers
 
-Instagram and YouTube have two baseline modes. An enabled timer replaces the
-short-video rules below. TikTok has a single protection setting.
+Instagram and YouTube have two baseline modes for use with the timer off.
+TikTok has a single protection setting.
 
 | App | Both modes | Balanced | Strict |
 |---|---|---|---|

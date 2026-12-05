@@ -4,7 +4,8 @@
     <string name="short_video_timer_shorts">Günlük Shorts zamanlayıcısı</string>
     <string name="short_video_timer_description">Günde 1 ile 1.440 dakika arasında bir süre seçin. Video oynatıcı açık ve uygulama ön plandayken süre sayılır. Hak, yerel saatle gece yarısında yenilenir.</string>
     <string name="short_video_timer_minutes">Günlük dakika</string>
-    <string name="short_video_timer_remaining">Bugün %2$d dakikanın %1$d dakikası kaldı</string>
+    <string name="short_video_timer_remaining">Bugün %2$d dakikanın %1$s kadarı kaldı</string>
+    <string name="short_video_timer_needs_accessibility">Zamanlayıcı duraklatıldı. Sürenin sayılması için Erişilebilirlik korumasını açın.</string>
     <string name="short_video_timer_reached">Günlük sınıra ulaşıldı</string>
     <string name="short_video_timer_save">Kaydet</string>
     <string name="accessibility_service_description">AntiDoomscroll, Instagram, TikTok ve YouTube\'daki korunan akışları ve kısa videoları tanımak için ekrandaki erişilebilirlik metinlerini ve etiketlerini, görünüm kimliklerini, pencere değişikliklerini, dokunma ve kaydırma olaylarını yalnızca cihazınızda inceler. Instagram ve YouTube\'da koruma perdesi gösterebilir; korunan ekranlarda belirli kurallara göre Geri, dokunma ve kaydırma işlemleri uygulayabilir. İncelenen ekran bilgileri sunucuya gönderilmez; ekrandaki yazılar kaydedilmez, kısa bir sorun giderme kaydı yalnızca Hakkında bölümünden açarsanız cihazda kalır. İsteğe bağlı kullanım verisi paylaşımı ayrı bir tercihtir. Diğer uygulamalardaki arayüz değişiklikleri korumayı etkileyebilir.</string>

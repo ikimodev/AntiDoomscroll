@@ -5,7 +5,8 @@
     <string name="short_video_timer_shorts">Límite diario de Shorts</string>
     <string name="short_video_timer_description">Elige entre 1 y 1440 minutos al día. El tiempo cuenta mientras el visor está abierto y la app está en primer plano. El límite se restablece a medianoche.</string>
     <string name="short_video_timer_minutes">Minutos al día</string>
-    <string name="short_video_timer_remaining">Quedan %1$d de %2$d min hoy</string>
+    <string name="short_video_timer_remaining">Quedan %1$s de %2$d min hoy</string>
+    <string name="short_video_timer_needs_accessibility">Temporizador en pausa. Activa la protección de Accesibilidad para contar el tiempo.</string>
     <string name="short_video_timer_reached">Límite diario alcanzado</string>
     <string name="short_video_timer_save">Guardar</string>
     <string name="accessibility_service_description">AntiDoomscroll analiza en tu dispositivo los textos y etiquetas de accesibilidad, los identificadores de vistas, los cambios de ventana, los toques y los desplazamientos para reconocer los feeds y videos cortos protegidos en Instagram, TikTok y YouTube. Puede tapar ciertos contenidos en Instagram y YouTube y realizar en las pantallas protegidas acciones concretas de Atrás, toque y desplazamiento basadas en reglas. La información de la pantalla se procesa solo en tu dispositivo y nunca se envía a un servidor. El texto en pantalla no se guarda; un breve registro de diagnóstico queda en el dispositivo solo si lo activas en Acerca de. Compartir datos de uso opcionales es una decisión aparte. Los cambios en la interfaz de otras apps pueden afectar a la detección.</string>
