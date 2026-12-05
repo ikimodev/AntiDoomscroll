@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AwayDoomscrollin\'</string>
-    <string name="accessibility_service_description">AwayDoomscrollin\' анализирует на вашем устройстве тексты и метки специальных возможностей, идентификаторы элементов интерфейса, смену окон, нажатия и прокрутку, чтобы распознавать защищённые ленты и короткие видео в Instagram, TikTok и YouTube. Приложение может показывать шторки в Instagram и YouTube и выполнять на защищённых экранах определённые действия по правилам: «Назад», нажатие и прокрутку. Информация с экрана обрабатывается только на вашем устройстве и никогда не отправляется на сервер. Текст с экрана не сохраняется; короткий журнал диагностики остаётся на устройстве, только если включить его в разделе «Инфо». Отправка необязательных данных об использовании настраивается отдельно. Изменения в интерфейсе других приложений могут влиять на распознавание.</string>
+    <string name="app_name">AntiDoomscroll</string>
+    <string name="short_video_timer_reels">Дневной лимит Reels</string>
+    <string name="short_video_timer_shorts">Дневной лимит Shorts</string>
+    <string name="short_video_timer_description">Выберите от 1 до 1440 минут в день. Время учитывается, пока открыт проигрыватель и приложение на переднем плане. Лимит сбрасывается в полночь по местному времени.</string>
+    <string name="short_video_timer_minutes">Минут в день</string>
+    <string name="short_video_timer_remaining">Сегодня осталось %1$d из %2$d мин</string>
+    <string name="short_video_timer_reached">Дневной лимит исчерпан</string>
+    <string name="short_video_timer_save">Сохранить</string>
+    <string name="accessibility_service_description">AntiDoomscroll анализирует на вашем устройстве тексты и метки специальных возможностей, идентификаторы элементов интерфейса, смену окон, нажатия и прокрутку, чтобы распознавать защищённые ленты и короткие видео в Instagram, TikTok и YouTube. Приложение может показывать шторки в Instagram и YouTube и выполнять на защищённых экранах определённые действия по правилам: «Назад», нажатие и прокрутку. Информация с экрана обрабатывается только на вашем устройстве и никогда не отправляется на сервер. Текст с экрана не сохраняется; короткий журнал диагностики остаётся на устройстве, только если включить его в разделе «Инфо». Отправка необязательных данных об использовании настраивается отдельно. Изменения в интерфейсе других приложений могут влиять на распознавание.</string>
     <string name="main_your_preference_could_not_be_saved">Не удалось сохранить настройку. Попробуйте ещё раз.</string>
     <string name="main_accessibility_access">Доступ к специальным возможностям</string>
     <string name="main_agree_and_open_settings">Согласиться и открыть настройки</string>
@@ -25,9 +32,9 @@
     <string name="main_continue_without_permission">Продолжить без разрешения</string>
     <string name="main_start_setup">Начать настройку →</string>
     <string name="main_next">Далее →</string>
-    <string name="main_why_awaydoomscrollin">Зачем нужен AwayDoomscrollin\'?</string>
+    <string name="main_why_awaydoomscrollin">Зачем нужен AntiDoomscroll?</string>
     <string name="main_on_device_protection_for_feeds_and">Защита от лент и коротких видео прямо на устройстве</string>
-    <string name="main_why_not_just_use_a_timer">Почему бы не поставить таймер?</string>
+    <string name="main_why_not_just_use_a_timer">Как работают таймеры?</string>
     <string name="main_communication_stays_available">Общение остаётся доступным</string>
     <string name="main_any_language">Любой язык</string>
     <string name="main_works_whatever_language_your_apps_use">Работает на любом языке ваших приложений.</string>
@@ -187,7 +194,7 @@
     <string name="logcard_delete_this_log">Удалить этот журнал?</string>
     <string name="logcard_delete">Удалить</string>
     <string name="logcard_cancel">Отмена</string>
-    <string name="logcard_awaydoomscrollin_troubleshooting_log">Журнал диагностики AwayDoomscrollin\'</string>
+    <string name="logcard_awaydoomscrollin_troubleshooting_log">Журнал диагностики AntiDoomscroll</string>
     <string name="yt_open_you">Открыть вкладку «Вы»</string>
     <string name="yt_open_search">Открыть поиск</string>
     <string name="yt_open_notifications">Открыть уведомления</string>
@@ -228,13 +235,13 @@
     <string name="curtain_yt_title">Лента YouTube отключена</string>
     <string name="curtain_yt_subscriptions_open">Подписки, поиск и вкладка «Вы» доступны.</string>
     <string name="curtain_yt_search_open">Можно найти видео или канал либо открыть вкладку «Вы».</string>
-    <string name="main_you_can_help_us_improve_protection">Вы можете помочь нам улучшить защиту на разных телефонах, отправляя необязательную псевдонимизированную сводку об использовании. По умолчанию отправка отключена, и защита работает без неё.\n\nОтправляется: случайный идентификатор установки; марка, модель и параметры экрана устройства; версии Android, AwayDoomscrollin\', Instagram, TikTok и YouTube; общее число срабатываний и число по каждому приложению; измеренное время показа шторок защиты в Instagram и YouTube. Время шторки — это не длительность заблокированных видео и не оценка сэкономленного времени.\n\nНикогда не отправляется: ваше имя, адрес электронной почты, сообщения, вводимый текст, пароли, скриншоты, видео, названия и ссылки видео, сведения о каналах, история просмотров и отдельные записи нажатий и свайпов.\n\nСервер хранит последний актуальный снимок не дольше 90 дней. Зашифрованные локальные резервные копии обновляются по отдельному 14-дневному циклу. Если отключить отправку, новые отчёты перестанут уходить, но уже начатый запрос может завершиться.</string>
-    <string name="main_awaydoomscrollin_needs_accessibility_access_to_r">AwayDoomscrollin\' нужен доступ к специальным возможностям, чтобы распознавать ленты и короткие видео, которые вы решили защитить в Instagram, TikTok и YouTube.\n\nПоиск и ввод текста в Instagram остаются доступными, пока рекомендуемые ленты закрыты шторкой.\n\nВ этих приложениях AwayDoomscrollin\' анализирует на вашем устройстве тексты и метки специальных возможностей, идентификаторы элементов интерфейса, смену окон, нажатия и прокрутку. Эти данные нужны, чтобы показывать шторки в Instagram и YouTube и выполнять на защищённых экранах определённые действия по правилам: «Назад», нажатие и прокрутку. Если включить «Сразу в сообщения», приложение также нажимает кнопку сообщений Instagram, когда Instagram открывается на главной.\n\nЭта информация с экрана обрабатывается только на вашем устройстве и никогда не отправляется на сервер. Тексты, метки и идентификаторы элементов не сохраняются; если включить журнал диагностики в разделе «Инфо», на устройстве в течение 24 часов хранится короткая запись о действиях защиты, а отправлять ли её — решать вам. Сообщения, пароли, фото, скриншоты и вводимый текст не попадают в необязательные отчёты об использовании. Можно продолжить без предоставления доступа — тогда защита останется выключенной.</string>
-    <string name="main_settings_accessibility_downloaded_services_awayd">Настройки &gt; Специальные возможности &gt; Скачанные службы &gt; AwayDoomscrollin\'</string>
-    <string name="main_settings_additional_settings_accessibility_downl">Настройки &gt; Расширенные настройки &gt; Специальные возможности &gt; Скачанные приложения &gt; AwayDoomscrollin\'</string>
-    <string name="main_settings_accessibility_installed_apps_awaydoomsc">Настройки &gt; Специальные возможности &gt; Установленные приложения &gt; AwayDoomscrollin\'</string>
-    <string name="main_settings_shortcuts_accessibility_accessibility_d">Настройки &gt; Ярлыки и специальные возможности &gt; Специальные возможности &gt; Скачанные приложения &gt; AwayDoomscrollin\'</string>
-    <string name="main_settings_accessibility_downloaded_apps_or_instal">Настройки &gt; Специальные возможности &gt; Скачанные приложения (или Установленные службы) &gt; AwayDoomscrollin\'</string>
+    <string name="main_you_can_help_us_improve_protection">Вы можете помочь нам улучшить защиту на разных телефонах, отправляя необязательную псевдонимизированную сводку об использовании. По умолчанию отправка отключена, и защита работает без неё.\n\nОтправляется: случайный идентификатор установки; марка, модель и параметры экрана устройства; версии Android, AntiDoomscroll, Instagram, TikTok и YouTube; общее число срабатываний и число по каждому приложению; измеренное время показа шторок защиты в Instagram и YouTube. Время шторки — это не длительность заблокированных видео и не оценка сэкономленного времени.\n\nНикогда не отправляется: ваше имя, адрес электронной почты, сообщения, вводимый текст, пароли, скриншоты, видео, названия и ссылки видео, сведения о каналах, история просмотров и отдельные записи нажатий и свайпов.\n\nСервер хранит последний актуальный снимок не дольше 90 дней. Зашифрованные локальные резервные копии обновляются по отдельному 14-дневному циклу. Если отключить отправку, новые отчёты перестанут уходить, но уже начатый запрос может завершиться.</string>
+    <string name="main_awaydoomscrollin_needs_accessibility_access_to_r">AntiDoomscroll нужен доступ к специальным возможностям, чтобы распознавать ленты и короткие видео, которые вы решили защитить в Instagram, TikTok и YouTube.\n\nПоиск и ввод текста в Instagram остаются доступными, пока рекомендуемые ленты закрыты шторкой.\n\nВ этих приложениях AntiDoomscroll анализирует на вашем устройстве тексты и метки специальных возможностей, идентификаторы элементов интерфейса, смену окон, нажатия и прокрутку. Эти данные нужны, чтобы показывать шторки в Instagram и YouTube и выполнять на защищённых экранах определённые действия по правилам: «Назад», нажатие и прокрутку. Если включить «Сразу в сообщения», приложение также нажимает кнопку сообщений Instagram, когда Instagram открывается на главной.\n\nЭта информация с экрана обрабатывается только на вашем устройстве и никогда не отправляется на сервер. Тексты, метки и идентификаторы элементов не сохраняются; если включить журнал диагностики в разделе «Инфо», на устройстве в течение 24 часов хранится короткая запись о действиях защиты, а отправлять ли её — решать вам. Сообщения, пароли, фото, скриншоты и вводимый текст не попадают в необязательные отчёты об использовании. Можно продолжить без предоставления доступа — тогда защита останется выключенной.</string>
+    <string name="main_settings_accessibility_downloaded_services_awayd">Настройки &gt; Специальные возможности &gt; Скачанные службы &gt; AntiDoomscroll</string>
+    <string name="main_settings_additional_settings_accessibility_downl">Настройки &gt; Расширенные настройки &gt; Специальные возможности &gt; Скачанные приложения &gt; AntiDoomscroll</string>
+    <string name="main_settings_accessibility_installed_apps_awaydoomsc">Настройки &gt; Специальные возможности &gt; Установленные приложения &gt; AntiDoomscroll</string>
+    <string name="main_settings_shortcuts_accessibility_accessibility_d">Настройки &gt; Ярлыки и специальные возможности &gt; Специальные возможности &gt; Скачанные приложения &gt; AntiDoomscroll</string>
+    <string name="main_settings_accessibility_downloaded_apps_or_instal">Настройки &gt; Специальные возможности &gt; Скачанные приложения (или Установленные службы) &gt; AntiDoomscroll</string>
     <string name="main_tip_in_settings_find_it_under">Совет: в настройках ищите раздел «Скачанные службы».</string>
     <string name="main_tip_in_settings_find_it_under_2">Совет: в настройках ищите раздел «Скачанные приложения».</string>
     <string name="main_tip_in_settings_find_it_under_3">Совет: в настройках ищите раздел «Установленные приложения».</string>
@@ -242,13 +249,13 @@
     <string name="main_instagram_and_youtube_now_have_two">Теперь в Instagram и YouTube есть два режима защиты:\n\n• Сбалансированный: можно посмотреть один выбранный Reel или Short, но не переходить к следующему. В Instagram публикации в профилях и сохранённое остаются доступными.\n\n• Строгий: Reels и Shorts полностью заблокированы. В Instagram публикации в профилях и сохранённое закрыты, а истории заблокированы.\n\nПосле обновления оба приложения перешли в сбалансированный режим. В Instagram строгий режим ближе всего к предыдущей версии.\n\nВ YouTube главная закрыта шторкой в обоих режимах. Подписки доступны в сбалансированном режиме и закрыты в строгом.</string>
     <string name="main_on_phones_such_as_xiaomi_poco">Некоторые телефоны останавливают защиту в фоне. Разрешите работу в фоне, чтобы защита оставалась включённой.</string>
     <string name="main_not_on_this_phone_install_it">Не установлено на этом телефоне. Установите приложение, и защиту можно будет включить здесь.</string>
-    <string name="main_a_timer_limits_how_long_you">Таймер ограничивает время, проведённое в приложении. AwayDoomscrollin\' действует иначе: блокирует поддерживаемые ленты и бесконечные короткие видео, но оставляет возможность пользоваться приложениями по делу.</string>
+    <string name="main_a_timer_limits_how_long_you">AntiDoomscroll может скрывать отвлекающие ленты или задавать дневной лимит для Reels и Shorts. Сообщения, поиск и длинные видео остаются доступны.</string>
     <string name="main_messages_search_and_youtube_long_videos">Сообщения, поиск и длинные видео YouTube остаются доступными. Выберите строгий или сбалансированный режим для Instagram и YouTube; истории и отдельные короткие видео зависят от режима.</string>
     <string name="main_during_the_covid_19_pandemic_i">Во время пандемии COVID-19 я стал проводить почти весь день за компьютером или телефоном. Жизнь за пределами дома казалась сложной. Играть или часами листать ленту было проще и спокойнее, чем общаться с людьми. Оглядываясь назад, думаю, я пытался сбежать от реальной жизни.</string>
     <string name="main_i_realized_that_short_content_habits">Я понял, что привычка к коротким видео отнимает у меня больше времени и внимания, чем мне хотелось бы.\n\nМне нужна была чёткая граница, которая помогла бы вернуться к учёбе и своим целям.</string>
     <string name="main_even_when_i_was_busy_with">Даже когда я был занят чем-то другим, я ловил себя на том, что машинально открываю короткие видео. Я создал AwayDoomscrollin\' в рамках Resolve Community, чтобы провести чёткую границу, которая держится даже в дни усталости. Я сам им пользуюсь, и приложение продолжает улучшаться благодаря тестам и отзывам тех, кто им пользуется.</string>
     <string name="main_feeds_automatically_load_the_next_item">• Ленты сами подгружают следующий ролик.\n• Время просмотра и взаимодействия могут использоваться, чтобы подбирать то, что вы увидите дальше.\n• Естественной точки остановки нет, поэтому короткий заход может затянуться дольше, чем вы планировали.</string>
-    <string name="main_awaydoomscrollin_was_created_to_make_room">AwayDoomscrollin\' создан, чтобы освободить место для учёбы, работы и осознанно проведённого времени. Защита — это инструмент: вы можете посмотреть её охват и выбрать приложения, которые вам подходят.</string>
+    <string name="main_awaydoomscrollin_was_created_to_make_room">AntiDoomscroll создан, чтобы освободить место для учёбы, работы и осознанно проведённого времени. Защита — это инструмент: вы можете посмотреть её охват и выбрать приложения, которые вам подходят.</string>
     <string name="main_screen_information_is_processed_on_your">Информация с экрана обрабатывается на вашем устройстве и никогда не отправляется на сервер; короткий журнал диагностики остаётся на телефоне, только если включить его в разделе «Инфо». Отправка необязательных данных об использовании настраивается отдельно. Обновления приложений или Android могут влиять на распознавание.</string>
     <string name="main_protection_takes_you_out_of_the">Защита выводит вас из ленты видео, а не закрывает её шторкой, поэтому у TikTok нет режимов.</string>
     <string name="main_here_s_what_protection_covers_and">Вот что охватывает защита и как обрабатываются ваши данные:</string>
@@ -260,7 +267,7 @@
     <string name="main_break_the_scrolling_loop_without_losing">Вырвитесь из бесконечной прокрутки, не теряя связи. Сообщения, поиск и длинные видео остаются доступными.</string>
     <string name="main_review_setup_steps_protection_modes_and">Шаги настройки, режимы защиты и разрешения</string>
     <string name="main_if_you_turn_this_on_a_2">Если включить эту функцию, будут отправляться случайный идентификатор установки, сведения об устройстве и приложениях, число срабатываний и измеренное время шторок в Instagram и YouTube. Сообщения и содержимое экрана никогда не включаются.</string>
-    <string name="main_turn_on_accessibility_so_awaydoomscrollin_can">Включите специальные возможности, чтобы AwayDoomscrollin\' мог защищать вас автоматически.</string>
+    <string name="main_turn_on_accessibility_so_awaydoomscrollin_can">Включите специальные возможности, чтобы AntiDoomscroll мог защищать вас автоматически.</string>
     <string name="main_x_short_content_protection_will_be">Защита от коротких видео в %1$s будет отключена. Текущая ежедневная серия обнулится.</string>
     <string name="main_choose_apps_you_want_to_protect">Выберите приложения для защиты</string>
     <string name="main_what_is_covered_and_what_stays">Что закрывается и что остаётся доступным в Instagram, TikTok и YouTube.</string>
@@ -273,10 +280,10 @@
     <string name="logcard_even_with_usage_data_sharing_turned">Даже при включённой отправке данных об использовании этот журнал никуда не уходит, если вы не отправите его сами. Он охватывает только последние 24 часа и не содержит имён, сообщений и текста с экрана.</string>
     <string name="logcard_you_can_now_paste_it_into">Теперь его можно вставить в письмо.</string>
     <string name="logcard_everything_recorded_so_far_will_be">Всё, что было записано, будет удалено с этого телефона. Новые события продолжат записываться.</string>
-    <string name="yt_awaydoomscrollin_shorts_feed_blocked">AwayDoomscrollin\': лента Shorts заблокирована</string>
-    <string name="yt_awaydoomscrollin_safely_return_to_protected_yout">AwayDoomscrollin\': безопасно вернуться в защищённую ленту YouTube</string>
-    <string name="ig_awaydoomscrollin_reels_blocked">AwayDoomscrollin\': Reels заблокированы</string>
-    <string name="ig_awaydoomscrollin_protected_content_transition">AwayDoomscrollin\': переход к защищённому контенту</string>
+    <string name="yt_awaydoomscrollin_shorts_feed_blocked">AntiDoomscroll: лента Shorts заблокирована</string>
+    <string name="yt_awaydoomscrollin_safely_return_to_protected_yout">AntiDoomscroll: безопасно вернуться в защищённую ленту YouTube</string>
+    <string name="ig_awaydoomscrollin_reels_blocked">AntiDoomscroll: Reels заблокированы</string>
+    <string name="ig_awaydoomscrollin_protected_content_transition">AntiDoomscroll: переход к защищённому контенту</string>
     <plurals name="blocks_count">
         <item quantity="one">%d блокировка</item>
         <item quantity="few">%d блокировки</item>
@@ -416,7 +423,7 @@
     <string name="duration_hours_minutes">%1$d ч %2$d мин</string>
     <!-- Status notifications. -->
     <string name="notif_protection_active_title">Защита включена</string>
-    <string name="notif_protection_active_text">AwayDoomscrollin\' защищает выбранные вами ленты в Instagram, TikTok и YouTube.</string>
+    <string name="notif_protection_active_text">AntiDoomscroll защищает выбранные вами ленты в Instagram, TikTok и YouTube.</string>
     <string name="notif_protection_stopped_title">Защита не работает</string>
     <string name="notif_protection_stopped_text">Защита отключена. Если не включить её снова, ваша ежедневная серия обнулится через 24 часа.</string>
     <string name="main_battery_allowed">Разрешено</string>
@@ -425,8 +432,8 @@
     <string name="logcard_on_hint">Если что-то работает не так, как ожидалось, скопируйте этот журнал и вставьте его в письмо.</string>
     <string name="logcard_copy_log">Скопировать журнал</string>
     <!-- Accessibility labels of the tap guards over protected YouTube tabs. -->
-    <string name="yt_guard_open_home">AwayDoomscrollin\': открыть защищённую главную ленту</string>
-    <string name="yt_guard_open_subscriptions">AwayDoomscrollin\': открыть защищённую ленту подписок</string>
+    <string name="yt_guard_open_home">AntiDoomscroll: открыть защищённую главную ленту</string>
+    <string name="yt_guard_open_subscriptions">AntiDoomscroll: открыть защищённую ленту подписок</string>
     <string name="nav_about">Инфо</string>
     <string name="notif_channel_stopped_name">Защита остановлена</string>
     <string name="notif_channel_stopped_desc">Предупреждает вибрацией, когда защита перестаёт работать.</string>
@@ -442,7 +449,7 @@
     <string name="main_feedback_reply_note">Обычно мы отвечаем в течение дня на адрес, с которого вы отправите это письмо. Проверяйте этот ящик и папку «Спам», чтобы не пропустить ответ.</string>
     <string name="main_feedback_attach_log">Приложить журнал диагностики (рекомендуется)</string>
     <string name="main_feedback_log_off_note">Журнал диагностики выключен, поэтому прикладывать пока нечего. Включите его в разделе «Инфо» и напишите нам, когда проблема повторится.</string>
-    <string name="main_protection_stuck_hint">Android остановил защиту в фоне, но её переключатель по-прежнему включён. В разделе «Специальные возможности» выключите AwayDoomscrollin\' и включите снова.</string>
+    <string name="main_protection_stuck_hint">Android остановил защиту в фоне, но её переключатель по-прежнему включён. В разделе «Специальные возможности» выключите AntiDoomscroll и включите снова.</string>
     <string name="main_xiaomi_autostart_note">Включите также автозапуск. Без него защита не включится сама после того, как телефон закроет приложения.</string>
     <string name="main_xiaomi_autostart_button">Включить автозапуск</string>
     <string name="main_xiaomi_autostart_home">На телефонах Xiaomi при выключенном автозапуске возможны проблемы, поэтому настоятельно рекомендуем его включить.</string>

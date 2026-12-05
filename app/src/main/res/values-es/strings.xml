@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AwayDoomscrollin\'</string>
-    <string name="accessibility_service_description">AwayDoomscrollin\' analiza en tu dispositivo los textos y etiquetas de accesibilidad, los identificadores de vistas, los cambios de ventana, los toques y los desplazamientos para reconocer los feeds y videos cortos protegidos en Instagram, TikTok y YouTube. Puede tapar ciertos contenidos en Instagram y YouTube y realizar en las pantallas protegidas acciones concretas de Atrás, toque y desplazamiento basadas en reglas. La información de la pantalla se procesa solo en tu dispositivo y nunca se envía a un servidor. El texto en pantalla no se guarda; un breve registro de diagnóstico queda en el dispositivo solo si lo activas en Acerca de. Compartir datos de uso opcionales es una decisión aparte. Los cambios en la interfaz de otras apps pueden afectar a la detección.</string>
+    <string name="app_name">AntiDoomscroll</string>
+    <string name="short_video_timer_reels">Límite diario de Reels</string>
+    <string name="short_video_timer_shorts">Límite diario de Shorts</string>
+    <string name="short_video_timer_description">Elige entre 1 y 1440 minutos al día. El tiempo cuenta mientras el visor está abierto y la app está en primer plano. El límite se restablece a medianoche.</string>
+    <string name="short_video_timer_minutes">Minutos al día</string>
+    <string name="short_video_timer_remaining">Quedan %1$d de %2$d min hoy</string>
+    <string name="short_video_timer_reached">Límite diario alcanzado</string>
+    <string name="short_video_timer_save">Guardar</string>
+    <string name="accessibility_service_description">AntiDoomscroll analiza en tu dispositivo los textos y etiquetas de accesibilidad, los identificadores de vistas, los cambios de ventana, los toques y los desplazamientos para reconocer los feeds y videos cortos protegidos en Instagram, TikTok y YouTube. Puede tapar ciertos contenidos en Instagram y YouTube y realizar en las pantallas protegidas acciones concretas de Atrás, toque y desplazamiento basadas en reglas. La información de la pantalla se procesa solo en tu dispositivo y nunca se envía a un servidor. El texto en pantalla no se guarda; un breve registro de diagnóstico queda en el dispositivo solo si lo activas en Acerca de. Compartir datos de uso opcionales es una decisión aparte. Los cambios en la interfaz de otras apps pueden afectar a la detección.</string>
     <string name="main_your_preference_could_not_be_saved">No se pudo guardar tu preferencia. Inténtalo de nuevo.</string>
     <string name="main_accessibility_access">Permiso de accesibilidad</string>
     <string name="main_agree_and_open_settings">Aceptar y abrir ajustes</string>
@@ -25,9 +32,9 @@
     <string name="main_continue_without_permission">Continuar sin permiso</string>
     <string name="main_start_setup">Empezar la configuración →</string>
     <string name="main_next">Siguiente →</string>
-    <string name="main_why_awaydoomscrollin">¿Por qué AwayDoomscrollin\'?</string>
+    <string name="main_why_awaydoomscrollin">¿Por qué AntiDoomscroll?</string>
     <string name="main_on_device_protection_for_feeds_and">Protección en el dispositivo para feeds y videos cortos</string>
-    <string name="main_why_not_just_use_a_timer">¿Por qué no usar simplemente un temporizador?</string>
+    <string name="main_why_not_just_use_a_timer">¿Cómo funcionan los temporizadores?</string>
     <string name="main_communication_stays_available">La comunicación sigue disponible</string>
     <string name="main_any_language">Cualquier idioma</string>
     <string name="main_works_whatever_language_your_apps_use">Funciona en cualquier idioma que usen tus apps.</string>
@@ -187,7 +194,7 @@
     <string name="logcard_delete_this_log">¿Eliminar este registro?</string>
     <string name="logcard_delete">Eliminar</string>
     <string name="logcard_cancel">Cancelar</string>
-    <string name="logcard_awaydoomscrollin_troubleshooting_log">Registro de diagnóstico de AwayDoomscrollin\'</string>
+    <string name="logcard_awaydoomscrollin_troubleshooting_log">Registro de diagnóstico de AntiDoomscroll</string>
     <string name="yt_open_you">Abrir la pestaña Tú</string>
     <string name="yt_open_search">Abrir la búsqueda</string>
     <string name="yt_open_notifications">Abrir las notificaciones</string>
@@ -228,13 +235,13 @@
     <string name="curtain_yt_title">El feed de YouTube está desactivado</string>
     <string name="curtain_yt_subscriptions_open">Suscripciones, la búsqueda y la pestaña Tú siguen disponibles.</string>
     <string name="curtain_yt_search_open">Puedes buscar un video o un canal, o abrir la pestaña Tú.</string>
-    <string name="main_you_can_help_us_improve_protection">Puedes ayudarnos a mejorar la protección en distintos teléfonos compartiendo un resumen de uso opcional y seudonimizado. Compartirlo está desactivado de forma predeterminada y la protección funciona sin él.\n\nSe comparte: un ID de instalación aleatorio; marca, modelo y datos de pantalla del dispositivo; versiones de Android, AwayDoomscrollin\', Instagram, TikTok y YouTube; número total de intervenciones y número por app; tiempo medido de visibilidad de las cortinas de protección de Instagram y YouTube. El tiempo de cortina no es la duración de los videos bloqueados ni una estimación del tiempo ahorrado.\n\nNunca se comparte: tu nombre, tu correo electrónico, tus mensajes, el texto que escribes, contraseñas, capturas de pantalla, videos, títulos o enlaces de videos, información de canales, historial de navegación ni registros individuales de toques y deslizamientos.\n\nEl servidor conserva la última instantánea activa durante un máximo de 90 días. Las copias de seguridad locales cifradas siguen una rotación aparte de 14 días. Al desactivar el envío se detienen los nuevos informes, aunque una solicitud que ya esté en curso puede completarse.</string>
-    <string name="main_awaydoomscrollin_needs_accessibility_access_to_r">AwayDoomscrollin\' necesita el permiso de accesibilidad para reconocer los feeds y videos cortos que eliges proteger en Instagram, TikTok y YouTube.\n\nLa búsqueda y la escritura en Instagram siguen disponibles mientras los feeds sugeridos están tapados.\n\nEn esas apps, analiza en tu dispositivo los textos y etiquetas de accesibilidad, los identificadores de vistas, los cambios de ventana, los toques y los desplazamientos. Usa esta información para tapar ciertos contenidos en Instagram y YouTube y realizar en las pantallas protegidas acciones concretas de Atrás, toque y desplazamiento basadas en reglas. Si activas Abrir en Mensajes, también toca el botón Mensajes de Instagram cuando Instagram se abre en Inicio.\n\nEsta información de la pantalla se procesa solo en tu dispositivo y nunca se envía a un servidor. Los textos, etiquetas e identificadores de vistas no se guardan; si activas el registro de diagnóstico en Acerca de, queda en tu dispositivo, durante 24 horas, un breve resumen de lo que hizo la protección, y compartirlo depende de ti. Los mensajes, contraseñas, fotos, capturas de pantalla y el texto que escribes no se incluyen en los informes de uso opcionales. Puedes continuar sin conceder el acceso; la protección seguirá desactivada.</string>
-    <string name="main_settings_accessibility_downloaded_services_awayd">Ajustes &gt; Accesibilidad &gt; Servicios descargados &gt; AwayDoomscrollin\'</string>
-    <string name="main_settings_additional_settings_accessibility_downl">Ajustes &gt; Ajustes adicionales &gt; Accesibilidad &gt; Aplicaciones descargadas &gt; AwayDoomscrollin\'</string>
-    <string name="main_settings_accessibility_installed_apps_awaydoomsc">Ajustes &gt; Accesibilidad &gt; Aplicaciones instaladas &gt; AwayDoomscrollin\'</string>
-    <string name="main_settings_shortcuts_accessibility_accessibility_d">Ajustes &gt; Accesos directos y accesibilidad &gt; Accesibilidad &gt; Aplicaciones descargadas &gt; AwayDoomscrollin\'</string>
-    <string name="main_settings_accessibility_downloaded_apps_or_instal">Ajustes &gt; Accesibilidad &gt; Aplicaciones descargadas (o Servicios instalados) &gt; AwayDoomscrollin\'</string>
+    <string name="main_you_can_help_us_improve_protection">Puedes ayudarnos a mejorar la protección en distintos teléfonos compartiendo un resumen de uso opcional y seudonimizado. Compartirlo está desactivado de forma predeterminada y la protección funciona sin él.\n\nSe comparte: un ID de instalación aleatorio; marca, modelo y datos de pantalla del dispositivo; versiones de Android, AntiDoomscroll, Instagram, TikTok y YouTube; número total de intervenciones y número por app; tiempo medido de visibilidad de las cortinas de protección de Instagram y YouTube. El tiempo de cortina no es la duración de los videos bloqueados ni una estimación del tiempo ahorrado.\n\nNunca se comparte: tu nombre, tu correo electrónico, tus mensajes, el texto que escribes, contraseñas, capturas de pantalla, videos, títulos o enlaces de videos, información de canales, historial de navegación ni registros individuales de toques y deslizamientos.\n\nEl servidor conserva la última instantánea activa durante un máximo de 90 días. Las copias de seguridad locales cifradas siguen una rotación aparte de 14 días. Al desactivar el envío se detienen los nuevos informes, aunque una solicitud que ya esté en curso puede completarse.</string>
+    <string name="main_awaydoomscrollin_needs_accessibility_access_to_r">AntiDoomscroll necesita el permiso de accesibilidad para reconocer los feeds y videos cortos que eliges proteger en Instagram, TikTok y YouTube.\n\nLa búsqueda y la escritura en Instagram siguen disponibles mientras los feeds sugeridos están tapados.\n\nEn esas apps, analiza en tu dispositivo los textos y etiquetas de accesibilidad, los identificadores de vistas, los cambios de ventana, los toques y los desplazamientos. Usa esta información para tapar ciertos contenidos en Instagram y YouTube y realizar en las pantallas protegidas acciones concretas de Atrás, toque y desplazamiento basadas en reglas. Si activas Abrir en Mensajes, también toca el botón Mensajes de Instagram cuando Instagram se abre en Inicio.\n\nEsta información de la pantalla se procesa solo en tu dispositivo y nunca se envía a un servidor. Los textos, etiquetas e identificadores de vistas no se guardan; si activas el registro de diagnóstico en Acerca de, queda en tu dispositivo, durante 24 horas, un breve resumen de lo que hizo la protección, y compartirlo depende de ti. Los mensajes, contraseñas, fotos, capturas de pantalla y el texto que escribes no se incluyen en los informes de uso opcionales. Puedes continuar sin conceder el acceso; la protección seguirá desactivada.</string>
+    <string name="main_settings_accessibility_downloaded_services_awayd">Ajustes &gt; Accesibilidad &gt; Servicios descargados &gt; AntiDoomscroll</string>
+    <string name="main_settings_additional_settings_accessibility_downl">Ajustes &gt; Ajustes adicionales &gt; Accesibilidad &gt; Aplicaciones descargadas &gt; AntiDoomscroll</string>
+    <string name="main_settings_accessibility_installed_apps_awaydoomsc">Ajustes &gt; Accesibilidad &gt; Aplicaciones instaladas &gt; AntiDoomscroll</string>
+    <string name="main_settings_shortcuts_accessibility_accessibility_d">Ajustes &gt; Accesos directos y accesibilidad &gt; Accesibilidad &gt; Aplicaciones descargadas &gt; AntiDoomscroll</string>
+    <string name="main_settings_accessibility_downloaded_apps_or_instal">Ajustes &gt; Accesibilidad &gt; Aplicaciones descargadas (o Servicios instalados) &gt; AntiDoomscroll</string>
     <string name="main_tip_in_settings_find_it_under">Consejo: en Ajustes, búscala en \"Servicios descargados\".</string>
     <string name="main_tip_in_settings_find_it_under_2">Consejo: en Ajustes, búscala en \"Aplicaciones descargadas\".</string>
     <string name="main_tip_in_settings_find_it_under_3">Consejo: en Ajustes, búscala en \"Aplicaciones instaladas\".</string>
@@ -242,13 +249,13 @@
     <string name="main_instagram_and_youtube_now_have_two">Instagram y YouTube ahora tienen dos modos de protección:\n\n• Equilibrado: puedes ver un Reel o un Short que elijas, pero no pasar al siguiente. En Instagram, las publicaciones de los perfiles y los elementos guardados siguen disponibles.\n\n• Estricto: los Reels y los Shorts se bloquean por completo. En Instagram, las publicaciones de los perfiles y los elementos guardados se cierran y las historias se bloquean.\n\nTras la actualización, ambas apps empezaron en modo Equilibrado. En Instagram, el modo Estricto es el más parecido a la versión anterior.\n\nEn YouTube, Inicio está cubierto en ambos modos. Las suscripciones siguen disponibles en Equilibrado y se cubren en Estricto.</string>
     <string name="main_on_phones_such_as_xiaomi_poco">Algunos teléfonos detienen la protección en segundo plano. Permite que funcione en segundo plano para que siga activa.</string>
     <string name="main_not_on_this_phone_install_it">No está en este teléfono. Instálala y podrás activar la protección aquí.</string>
-    <string name="main_a_timer_limits_how_long_you">Un temporizador limita cuánto tiempo usas una app. AwayDoomscrollin\' lo plantea de otra forma: bloquea los feeds y los bucles de videos cortos compatibles, y te deja usar esas apps para lo que de verdad necesitas.</string>
+    <string name="main_a_timer_limits_how_long_you">AntiDoomscroll puede ocultar feeds que distraen o asignar un límite diario a Reels y Shorts. Puedes seguir usando los mensajes, la búsqueda y los videos largos.</string>
     <string name="main_messages_search_and_youtube_long_videos">Los mensajes, la búsqueda y los videos largos de YouTube siguen disponibles. Elige Estricto o Equilibrado para Instagram y YouTube; las historias y algunos videos cortos dependen del modo.</string>
     <string name="main_during_the_covid_19_pandemic_i">Durante la pandemia de COVID-19 empecé a pasar casi todo el día pegado a las pantallas. La vida fuera me parecía complicada. Jugar o pasar horas deslizando videos me resultaba más fácil y seguro que relacionarme con otras personas. Mirando atrás, creo que intentaba escapar de la vida real.</string>
     <string name="main_i_realized_that_short_content_habits">Me di cuenta de que el contenido corto me estaba quitando más tiempo y atención de los que quería.\n\nQuería un límite más claro que me ayudara a volver a mis estudios y a mis objetivos.</string>
     <string name="main_even_when_i_was_busy_with">Incluso cuando estaba ocupado con otra cosa, me sorprendía abriendo videos cortos sin pensar. Creé AwayDoomscrollin\' en Resolve Community para tener un límite claro que aguante incluso en los días de cansancio. Yo mismo lo uso, y sigue mejorando gracias a las pruebas y los comentarios de quienes lo usan.</string>
     <string name="main_feeds_automatically_load_the_next_item">• Los feeds cargan automáticamente el siguiente contenido.\n• El tiempo de visualización y las interacciones pueden usarse para personalizar lo que aparece después.\n• Como no hay un punto de parada natural, una visita corta puede durar más de lo previsto.</string>
-    <string name="main_awaydoomscrollin_was_created_to_make_room">AwayDoomscrollin\' nació para dejar espacio al estudio, al trabajo y al tiempo que eliges con intención. La protección es una herramienta: puedes revisar su alcance y elegir las apps que se ajusten a lo que necesitas.</string>
+    <string name="main_awaydoomscrollin_was_created_to_make_room">AntiDoomscroll nació para dejar espacio al estudio, al trabajo y al tiempo que eliges con intención. La protección es una herramienta: puedes revisar su alcance y elegir las apps que se ajusten a lo que necesitas.</string>
     <string name="main_screen_information_is_processed_on_your">La información de la pantalla se procesa en tu dispositivo y nunca se envía a un servidor; un breve registro de diagnóstico queda en el teléfono solo si lo activas en Acerca de. Compartir datos de uso opcionales es una decisión aparte. Las actualizaciones de las apps o de Android pueden afectar a la detección.</string>
     <string name="main_protection_takes_you_out_of_the">La protección te saca del feed de videos en lugar de cubrirlo, por eso TikTok no tiene modos.</string>
     <string name="main_here_s_what_protection_covers_and">Esto es lo que cubre la protección y cómo se trata tu información:</string>
@@ -260,7 +267,7 @@
     <string name="main_break_the_scrolling_loop_without_losing">Rompe el bucle del scroll sin perder el contacto. Los mensajes, la búsqueda y los videos largos siguen disponibles.</string>
     <string name="main_review_setup_steps_protection_modes_and">Revisa los pasos de configuración, los modos de protección y los permisos</string>
     <string name="main_if_you_turn_this_on_a_2">Si lo activas, se comparten un ID de instalación aleatorio, información del dispositivo y de las apps, el número de intervenciones y el tiempo medido de las cortinas de Instagram y YouTube. Los mensajes y el contenido de la pantalla nunca se incluyen.</string>
-    <string name="main_turn_on_accessibility_so_awaydoomscrollin_can">Activa la accesibilidad para que AwayDoomscrollin\' pueda protegerte automáticamente.</string>
+    <string name="main_turn_on_accessibility_so_awaydoomscrollin_can">Activa la accesibilidad para que AntiDoomscroll pueda protegerte automáticamente.</string>
     <string name="main_x_short_content_protection_will_be">Se desactivará la protección contra el contenido corto en %1$s. Tu racha diaria actual volverá a 0.</string>
     <string name="main_choose_apps_you_want_to_protect">Elige las apps que quieres proteger</string>
     <string name="main_what_is_covered_and_what_stays">Qué se cubre y qué sigue disponible en Instagram, TikTok y YouTube.</string>
@@ -273,10 +280,10 @@
     <string name="logcard_even_with_usage_data_sharing_turned">Aunque compartir datos de uso esté activado, este registro nunca se envía a ningún sitio a menos que lo envíes tú. Solo abarca las últimas 24 horas y no incluye nombres, mensajes ni texto en pantalla.</string>
     <string name="logcard_you_can_now_paste_it_into">Ya puedes pegarlo en tu correo.</string>
     <string name="logcard_everything_recorded_so_far_will_be">Todo lo registrado hasta ahora se eliminará de este teléfono. Los nuevos eventos se seguirán registrando.</string>
-    <string name="yt_awaydoomscrollin_shorts_feed_blocked">AwayDoomscrollin\': feed de Shorts bloqueado</string>
-    <string name="yt_awaydoomscrollin_safely_return_to_protected_yout">AwayDoomscrollin\': volver de forma segura al feed protegido de YouTube</string>
-    <string name="ig_awaydoomscrollin_reels_blocked">AwayDoomscrollin\': Reels bloqueados</string>
-    <string name="ig_awaydoomscrollin_protected_content_transition">AwayDoomscrollin\': transición a contenido protegido</string>
+    <string name="yt_awaydoomscrollin_shorts_feed_blocked">AntiDoomscroll: feed de Shorts bloqueado</string>
+    <string name="yt_awaydoomscrollin_safely_return_to_protected_yout">AntiDoomscroll: volver de forma segura al feed protegido de YouTube</string>
+    <string name="ig_awaydoomscrollin_reels_blocked">AntiDoomscroll: Reels bloqueados</string>
+    <string name="ig_awaydoomscrollin_protected_content_transition">AntiDoomscroll: transición a contenido protegido</string>
     <plurals name="blocks_count">
         <item quantity="one">%d bloqueo</item>
         <item quantity="many">%d bloqueos</item>
@@ -411,7 +418,7 @@
     <string name="duration_hours_minutes">%1$d h %2$d min</string>
     <!-- Status notifications. -->
     <string name="notif_protection_active_title">Protección activa</string>
-    <string name="notif_protection_active_text">AwayDoomscrollin\' está protegiendo los feeds que elegiste en Instagram, TikTok y YouTube.</string>
+    <string name="notif_protection_active_text">AntiDoomscroll está protegiendo los feeds que elegiste en Instagram, TikTok y YouTube.</string>
     <string name="notif_protection_stopped_title">La protección no está funcionando</string>
     <string name="notif_protection_stopped_text">La protección está desactivada. Si no la vuelves a activar, tu racha diaria se reiniciará en 24 horas.</string>
     <string name="main_battery_allowed">Permitido</string>
@@ -420,8 +427,8 @@
     <string name="logcard_on_hint">Si algo no funciona como esperabas, copia este registro y pégalo en un correo.</string>
     <string name="logcard_copy_log">Copiar el registro</string>
     <!-- Accessibility labels of the tap guards over protected YouTube tabs. -->
-    <string name="yt_guard_open_home">AwayDoomscrollin\': abrir el feed protegido de Inicio</string>
-    <string name="yt_guard_open_subscriptions">AwayDoomscrollin\': abrir el feed protegido de Suscripciones</string>
+    <string name="yt_guard_open_home">AntiDoomscroll: abrir el feed protegido de Inicio</string>
+    <string name="yt_guard_open_subscriptions">AntiDoomscroll: abrir el feed protegido de Suscripciones</string>
     <string name="nav_about">Acerca de</string>
     <string name="notif_channel_stopped_name">Protección detenida</string>
     <string name="notif_channel_stopped_desc">Te avisa con una vibración cuando la protección deja de funcionar.</string>
@@ -436,7 +443,7 @@
     <string name="main_feedback_reply_note">Solemos responder en un día, a la dirección desde la que envíes este correo. Revisa esa bandeja de entrada, y el spam, para no perderte la respuesta.</string>
     <string name="main_feedback_attach_log">Adjuntar el registro de diagnóstico (recomendado)</string>
     <string name="main_feedback_log_off_note">El registro de diagnóstico está desactivado, así que todavía no hay nada que adjuntar. Actívalo en Acerca de y escríbenos cuando el problema vuelva a ocurrir.</string>
-    <string name="main_protection_stuck_hint">Android detuvo la protección en segundo plano, aunque el interruptor aparece activado. En Accesibilidad, desactiva AwayDoomscrollin\' y vuelve a activarlo.</string>
+    <string name="main_protection_stuck_hint">Android detuvo la protección en segundo plano, aunque el interruptor aparece activado. En Accesibilidad, desactiva AntiDoomscroll y vuelve a activarlo.</string>
     <string name="main_xiaomi_autostart_note">Activa también el inicio automático. Sin él, la protección no se reactiva por sí misma cuando el teléfono cierra las apps.</string>
     <string name="main_xiaomi_autostart_button">Activar el inicio automático</string>
     <string name="main_xiaomi_autostart_home">En los teléfonos Xiaomi puedes tener problemas si el inicio automático está desactivado. Te recomendamos encarecidamente activarlo.</string>

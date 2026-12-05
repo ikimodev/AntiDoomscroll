@@ -3,8 +3,11 @@
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.content.SharedPreferences
 import android.content.res.Resources
 import android.graphics.Path
 import android.graphics.Rect
@@ -22,6 +25,8 @@ import android.view.WindowInsets
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
+import android.widget.Toast
+import androidx.core.content.ContextCompat
 import java.text.SimpleDateFormat
 import java.util.ArrayDeque
 import java.util.Date
@@ -103,6 +108,124 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
+
+    private val shortVideoTimerPrefs by lazy {
+        getSharedPreferences(ProtectionPreferences.PREFS_NAME, Context.MODE_PRIVATE)
+    }
+    private val shortVideoTimer by lazy { DailyShortVideoTimer(shortVideoTimerPrefs) }
+    private var shortVideoTimerRegistered = false
+    private var shortVideoTimerTickScheduled = false
+    private val shortVideoTimerTick = object : Runnable {
+        override fun run() {
+            shortVideoTimerTickScheduled = false
+            val app = shortVideoTimer.watching ?: return
+            if (!isShortVideoForeground(app)) {
+                shortVideoTimer.pause()
+                return
+            }
+            shortVideoTimer.checkpoint()
+            val remaining = shortVideoTimer.remainingMillis(app)
+            if (remaining == null || remaining == 0L) {
+                shortVideoTimer.pause()
+                if (remaining == 0L) showShortVideoLimitReached()
+            }
+            refreshShortVideoProtection(app)
+            scheduleShortVideoTimerTick()
+        }
+    }
+    private val shortVideoTimerScreenChanges = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == Intent.ACTION_SCREEN_OFF) pauseShortVideoTimer()
+            else refreshForegroundShortVideoProtection()
+        }
+    }
+    private val shortVideoTimerSettings = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (DailyShortVideoTimer.isLimitKey(key) || key == ProtectedApp.INSTAGRAM.preferenceKey ||
+            key == ProtectedApp.YOUTUBE.preferenceKey) {
+            val watching = shortVideoTimer.watching
+            if (watching != null && (!ProtectionPreferences.isEnabled(shortVideoTimerPrefs, watching) ||
+                    DailyShortVideoTimer.minutes(shortVideoTimerPrefs, watching) == 0)) {
+                pauseShortVideoTimer()
+            }
+            refreshForegroundShortVideoProtection()
+        }
+    }
+
+    private fun isShortVideoForeground(app: ProtectedApp): Boolean {
+        if (taskSwitcherOwner != null ||
+            getSystemService(android.os.PowerManager::class.java)?.isInteractive != true) return false
+        val root = rootInActiveWindow ?: return false
+        val focusedPackage = focusedNonOverlayPackage() ?: root.packageName?.toString()
+        return focusedPackage == app.packageName && !isTaskSwitcherShowing(root)
+    }
+
+    private fun refreshForegroundShortVideoProtection() {
+        when (rootInActiveWindow?.packageName?.toString()) {
+            INSTAGRAM_PACKAGE -> refreshShortVideoProtection(ProtectedApp.INSTAGRAM)
+            YOUTUBE_PACKAGE -> refreshShortVideoProtection(ProtectedApp.YOUTUBE)
+        }
+    }
+
+    private fun refreshShortVideoProtection(app: ProtectedApp) {
+        when (app) {
+            ProtectedApp.INSTAGRAM -> queueInstagramScan(0L)
+            ProtectedApp.YOUTUBE -> queueYouTubeSurfaceScan(0L)
+            ProtectedApp.TIKTOK -> Unit
+        }
+    }
+
+    private fun observeShortVideoTimer(app: ProtectedApp, viewerVisible: Boolean) {
+        val previous = shortVideoTimer.watching
+        shortVideoTimer.observe(app, viewerVisible)
+        if (previous != shortVideoTimer.watching) {
+            mainHandler.removeCallbacks(shortVideoTimerTick)
+            shortVideoTimerTickScheduled = false
+        }
+        scheduleShortVideoTimerTick()
+    }
+
+    private fun scheduleShortVideoTimerTick() {
+        val app = shortVideoTimer.watching ?: return
+        if (shortVideoTimerTickScheduled) return
+        val remaining = shortVideoTimer.remainingMillis(app) ?: 0L
+        shortVideoTimerTickScheduled = true
+        mainHandler.postDelayed(shortVideoTimerTick, remaining.coerceIn(1L, 1_000L))
+    }
+
+    private fun pauseShortVideoTimer() {
+        mainHandler.removeCallbacks(shortVideoTimerTick)
+        shortVideoTimerTickScheduled = false
+        shortVideoTimer.pause()
+    }
+
+    private fun shortVideoAllowedByTimer(app: ProtectedApp): Boolean =
+        (shortVideoTimer.remainingMillis(app) ?: 0L) > 0L
+
+    private fun showShortVideoLimitReached() {
+        Toast.makeText(this, AppText.get(R.string.short_video_timer_reached), Toast.LENGTH_SHORT).show()
+    }
+
+    private fun startShortVideoTimerMonitoring() {
+        if (shortVideoTimerRegistered) return
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_USER_PRESENT)
+            addAction(Intent.ACTION_DATE_CHANGED)
+            addAction(Intent.ACTION_TIME_CHANGED)
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
+        }
+        ContextCompat.registerReceiver(this, shortVideoTimerScreenChanges, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        shortVideoTimerPrefs.registerOnSharedPreferenceChangeListener(shortVideoTimerSettings)
+        shortVideoTimerRegistered = true
+    }
+
+    private fun stopShortVideoTimerMonitoring() {
+        pauseShortVideoTimer()
+        if (!shortVideoTimerRegistered) return
+        unregisterReceiver(shortVideoTimerScreenChanges)
+        shortVideoTimerPrefs.unregisterOnSharedPreferenceChangeListener(shortVideoTimerSettings)
+        shortVideoTimerRegistered = false
+    }
 
     private val searchInputThread = lazy { HandlerThread("instagram-search-input").apply { start() } }
     private var searchInputActive = false
@@ -235,7 +358,8 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         instagramEntryTargets.clear()
         instagramOverlay.updateEntryGuards(emptyList(), isEnglish())
         instagramOverlay.updateNavigationGuards(emptyMap())
-        instagramOverlay.updateReelsTabGuard(observation.reelsTab?.rect())
+        instagramOverlay.updateReelsTabGuard(
+            observation.reelsTab?.rect().takeUnless { shortVideoAllowedByTimer(ProtectedApp.INSTAGRAM) })
         instagramOverlay.updateSearchReturnGuard(observation.back?.rect(), ::onSearchReturnBack)
         observeInstagramScreen(InstagramScreen.SEARCH_RESULTS, observation.windowId)
         if (ProtectionFlightRecorder.ENABLED) ProtectionFlightRecorder.record(
@@ -827,6 +951,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         // follows. Each distinct user attempt counts as one intervention.
         SupportDiagnostics.record(this, SupportEvent.YOUTUBE_SHORTS, mapOf("what" to "tab"))
         recordIntervention(YOUTUBE_PACKAGE, System.currentTimeMillis())
+        if (shortVideoTimer.remainingMillis(ProtectedApp.YOUTUBE) == 0L) showShortVideoLimitReached()
     }
     private fun recordYouTubeViewerIntervention(accepted: Boolean) {
         if (youtubeBlockedAttempt.acceptedIntervention(accepted)) {
@@ -1315,6 +1440,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             disableSelf()
             return
         }
+        startShortVideoTimerMonitoring()
         InstagramProtectionMetrics.discardInterruptedSession(this)
         YouTubeProtectionMetrics.discardInterruptedSession(this)
         restoreInstagramWindowMemory()
@@ -2565,6 +2691,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
 
     private fun handleInstagram(event: AccessibilityEvent) {
         if (!ProtectionPreferences.isEnabled(this, ProtectedApp.INSTAGRAM)) {
+            observeShortVideoTimer(ProtectedApp.INSTAGRAM, viewerVisible = false)
             hideInstagramProtection()
             return
         }
@@ -2615,6 +2742,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             instagramWindowChangedSinceViewerProbe = true
         }
         if (ProtectionPreferences.getMode(this, ProtectedApp.INSTAGRAM) == ProtectionMode.STRICT &&
+            !shortVideoAllowedByTimer(ProtectedApp.INSTAGRAM) &&
             lastInstagramScreen == InstagramScreen.NOTIFICATIONS &&
             event.eventType in setOf(
                 AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
@@ -2834,7 +2962,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
                 // the blocked Reels tab gets its guard immediately - including
                 // the first second of a Profile/DM/Explore transition where
                 // the settled-path updates have not run yet.
-                if (isReelsTabClick(event.source)) {
+                if (!shortVideoAllowedByTimer(ProtectedApp.INSTAGRAM) && isReelsTabClick(event.source)) {
                     // A tap on the blocked Reels TAB must never take the
                     // Balanced single-viewer allowance: the transitional feed
                     // frame can miss the tab-bar marker, so the origin is
@@ -3121,11 +3249,16 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         }
         lastInstagramScanTime = SystemClock.uptimeMillis()
         if (!ProtectionPreferences.isEnabled(this, ProtectedApp.INSTAGRAM)) {
+            observeShortVideoTimer(ProtectedApp.INSTAGRAM, viewerVisible = false)
             hideInstagramProtection()
             return
         }
-        val root = rootInActiveWindow ?: return
+        val root = rootInActiveWindow ?: run {
+            observeShortVideoTimer(ProtectedApp.INSTAGRAM, viewerVisible = false)
+            return
+        }
         if (root.packageName?.toString() != INSTAGRAM_PACKAGE) {
+            observeShortVideoTimer(ProtectedApp.INSTAGRAM, viewerVisible = false)
             if (retainInstagramCurtainUnderNotificationShade(root.packageName?.toString())) return
             suspendInstagramProtection(root.packageName?.toString())
             // This path is reached when a delayed Instagram event is handled
@@ -3145,6 +3278,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         if (InstagramSurfacePolicy.isInstagramDialog(
                 dialogContainerVisible = igVisible(root, "dialog_container"),
                 promoHeadlineVisible = false)) {
+            observeShortVideoTimer(ProtectedApp.INSTAGRAM, viewerVisible = false)
             if (instagramOverlay.hasVisibleWindows) {
                 if (ProtectionFlightRecorder.ENABLED) ProtectionFlightRecorder.record(
                     this, "instagram.dialog", "released window=${root.windowId}")
@@ -3154,6 +3288,18 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
                 hideInstagramContentOverlay()
             }
             return
+        }
+        if (DailyShortVideoTimer.minutes(shortVideoTimerPrefs, ProtectedApp.INSTAGRAM) > 0) {
+            val viewerVisible = hasFastMainReelsTabDestination(root) ||
+                hasFastReelsViewer(root, directLaunchPending = scanNow < directReelLaunchPendingUntil)
+            if (viewerVisible) {
+                if (!allowTimedInstagramReel(root)) {
+                    supportExitReason = "daily_limit"
+                    exitBlockedViewer(root, instagramWindowBounds(root), InstagramScreen.REELS)
+                }
+                return
+            }
+            observeShortVideoTimer(ProtectedApp.INSTAGRAM, viewerVisible = false)
         }
         if (precoverCollectionReturn(root)) return
         val notificationTransitionActive = lastInstagramScreen == InstagramScreen.NOTIFICATIONS ||
@@ -3866,7 +4012,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         // admitted against the screen it was opened from. Observing REELS
         // first would erase that origin (seen with a profile repost, whose
         // localized title is the only difference from any other Reel).
-        if (screen == InstagramScreen.REELS && allowBalancedInstagramReel(root)) return
+        if (screen == InstagramScreen.REELS && allowInstagramReel(root)) return
         val stateDecision = observeInstagramScreen(screen, root.windowId)
         if (stateDecision.action == InstagramProtectionAction.EXIT) {
             exitBlockedViewer(root, windowBounds, screen)
@@ -3928,9 +4074,10 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
                 ProtectionPreferences.getMode(this, ProtectedApp.INSTAGRAM))
         val canGuardEntries = screen != InstagramScreen.REELS && screen != InstagramScreen.STORY &&
             screen != InstagramScreen.CREATION && screen != InstagramScreen.UNKNOWN
+        val blockReelsEntry = !shortVideoAllowedByTimer(ProtectedApp.INSTAGRAM)
         instagramOverlay.updateEntryGuards(if (canGuardEntries) {
             instagramEntryTargets.filter {
-                (it.second || mediaEntriesBlocked) &&
+                ((it.second && blockReelsEntry) || (!it.second && mediaEntriesBlocked)) &&
                     (InstagramDmInteractionPolicy.mayGuardEntry(screen, it.second) ||
                         mediaEntriesBlocked)
             }.map { it.first }.distinct()
@@ -4191,6 +4338,10 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
      * own bar.
      */
     private fun refreshMainReelsTabGuard(root: AccessibilityNodeInfo, force: Boolean = false) {
+        if (shortVideoAllowedByTimer(ProtectedApp.INSTAGRAM)) {
+            instagramOverlay.updateReelsTabGuard(null)
+            return
+        }
         if (force) reelsTabGuardHoldUntil = 0L
         val window = instagramWindowBounds(root)
         val found = root.findAccessibilityNodeInfosByViewId("$INSTAGRAM_PACKAGE:id/clips_tab")
@@ -4241,6 +4392,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
      * its own bar (bounded by the hold).
      */
     private fun premountReelsTabGuard() {
+        if (shortVideoAllowedByTimer(ProtectedApp.INSTAGRAM)) return
         val bounds = lastReelsTabGuardBounds ?: return
         reelsTabGuardHoldUntil = SystemClock.uptimeMillis() + 2_000L
         instagramOverlay.updateReelsTabGuard(bounds)
@@ -4482,7 +4634,8 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         profileScrollCover.reset()
         profileWindowId = -1
 
-        val mainReelsGuard = cachedNodeLookup(root, "$INSTAGRAM_PACKAGE:id/clips_tab")
+        val mainReelsGuard = if (shortVideoAllowedByTimer(ProtectedApp.INSTAGRAM)) null else
+            cachedNodeLookup(root, "$INSTAGRAM_PACKAGE:id/clips_tab")
             .firstNotNullOfOrNull { node ->
                 if (!node.isVisibleToUser) return@firstNotNullOfOrNull null
                 Rect().also(node::getBoundsInScreen).takeIf { bounds ->
@@ -4887,6 +5040,10 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         root: AccessibilityNodeInfo,
         screen: InstagramScreen
     ): Boolean {
+        if (screen == InstagramScreen.REELS &&
+            DailyShortVideoTimer.minutes(shortVideoTimerPrefs, ProtectedApp.INSTAGRAM) > 0) {
+            return allowTimedInstagramReel(root)
+        }
         if (ProtectionPreferences.getMode(this, ProtectedApp.INSTAGRAM) !=
             ProtectionMode.BALANCED) return false
         if (screen != InstagramScreen.REELS && screen != InstagramScreen.COMMENTS_OR_DETAIL) {
@@ -4918,6 +5075,35 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         cancelInstagramExit()
         observeInstagramScreen(screen, root.windowId)
         Log.d(TAG, "IG_BALANCED_NOTIFICATION_ITEM_ALLOWED screen=$screen")
+        return true
+    }
+
+    private fun allowInstagramReel(root: AccessibilityNodeInfo): Boolean =
+        if (DailyShortVideoTimer.minutes(shortVideoTimerPrefs, ProtectedApp.INSTAGRAM) > 0) {
+            allowTimedInstagramReel(root)
+        } else allowBalancedInstagramReel(root)
+
+    private fun allowTimedInstagramReel(root: AccessibilityNodeInfo): Boolean {
+        val app = ProtectedApp.INSTAGRAM
+        val allowed = shortVideoAllowedByTimer(app)
+        val wasWatching = shortVideoTimer.watching == app
+        observeShortVideoTimer(app, viewerVisible = allowed)
+        if (!allowed) return false
+        if (wasWatching && lastInstagramScreen == InstagramScreen.REELS &&
+            root.windowId == instagramStateMachine.currentWindowId) return true
+
+        instagramReelsSession.clear()
+        clearDirectConversationEntryGuard()
+        lastDirectConversationGuards.clear()
+        instagramEntryTargets.clear()
+        instagramOverlay.updateEntryGuards(emptyList(), isEnglish())
+        instagramOverlay.updateReelsTabGuard(null)
+        reelsSlipCoverUntil = 0L
+        reelsSlipCoverExit = false
+        instagramOverlay.hideReelsSlipCover()
+        hideInstagramContentOverlay()
+        cancelInstagramExit()
+        observeInstagramScreen(InstagramScreen.REELS, root.windowId)
         return true
     }
 
@@ -6385,7 +6571,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         // Support log: why this viewer is being closed (set by the caller).
         val exitReason = supportExitReason
         supportExitReason = "screen"
-        if (screen == InstagramScreen.REELS && allowBalancedInstagramReel(root)) return
+        if (screen == InstagramScreen.REELS && allowInstagramReel(root)) return
         val wasDirectConversation = lastInstagramScreen == InstagramScreen.DIRECT_MESSAGES
         val wasNotificationSurface = lastInstagramScreen == InstagramScreen.NOTIFICATIONS
         val now = SystemClock.uptimeMillis()
@@ -6435,10 +6621,12 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         // action-bar Back control, so this frames-exact signal separates it
         // from a verified single viewer. Cover first, then run the one-shot
         // exit; the cover is retired when the next surface is verified.
-        if (screen == InstagramScreen.REELS && !fromDirectConversation &&
+        val dailyLimitReached = screen == InstagramScreen.REELS &&
+            shortVideoTimer.remainingMillis(ProtectedApp.INSTAGRAM) == 0L
+        if (dailyLimitReached || (screen == InstagramScreen.REELS && !fromDirectConversation &&
             !fromNotificationSurface &&
             (ProtectionPreferences.getMode(this, ProtectedApp.INSTAGRAM) == ProtectionMode.STRICT ||
-                instagramReelsSession.exiting || !hasFastActionBarBack(root))) {
+                instagramReelsSession.exiting || !hasFastActionBarBack(root)))) {
             // A verified single-Reel pager can still publish its old footer
             // while Back is transitioning to Home. Cover the complete display
             // before dispatching Back so the footer cannot leak through the
@@ -6986,6 +7174,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         val now = SystemClock.uptimeMillis()
         val isClickEvent = event.eventType == AccessibilityEvent.TYPE_VIEW_CLICKED
         val isScrollEvent = event.eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED
+        val timedShorts = DailyShortVideoTimer.minutes(shortVideoTimerPrefs, ProtectedApp.YOUTUBE) > 0
         // Content and window-state events only schedule classification. Fetching
         // the root or the event source here costs a remote call per event that
         // waits for YouTube's UI thread; during a transition those calls queued
@@ -6998,7 +7187,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             } else queueYouTubeContentScan()
             scheduleYouTubeOverlayForegroundCheck()
             if (isScrollEvent) coverYouTubeFeedPagerSwipe(event, now)
-            if (!isScrollEvent ||
+            if (!isScrollEvent || timedShorts ||
                 ProtectionPreferences.getMode(this, ProtectedApp.YOUTUBE) == ProtectionMode.STRICT
             ) return
             // Feed, results and comment scrolls far outnumber Shorts swipes, and
@@ -7038,7 +7227,9 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             // A click must classify against the tree that produced it.
             refreshYouTubeSurfaceProtection(root)
             scheduleYouTubeOverlayForegroundCheck()
-            if (ProtectionPreferences.getMode(this, ProtectedApp.YOUTUBE) == ProtectionMode.STRICT) return
+            if (timedShorts ||
+                ProtectionPreferences.getMode(this, ProtectedApp.YOUTUBE) == ProtectionMode.STRICT
+            ) return
         }
         val launchRequested = isClickEvent && isYouTubeShortsLaunchSource(source)
         // One ancestor walk serves both questions; each step can be a remote call.
@@ -7822,7 +8013,10 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             // YouTube here through its active-window fallback; YouTube's own
             // pop-ups keep the windows hidden until they close.
             if (focusedNonOverlayPackage() != YOUTUBE_PACKAGE || focusedAppWindowUnreadable() ||
-                isYouTubePopUpOverMain(root)) return
+                isYouTubePopUpOverMain(root)) {
+                observeShortVideoTimer(ProtectedApp.YOUTUBE, viewerVisible = false)
+                return
+            }
             youtubeOverlay.setSystemUiSuspended(false)
         }
         if (root.packageName?.toString() != YOUTUBE_PACKAGE ||
@@ -7832,6 +8026,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             return
         }
         if (isYouTubePopUpOverMain(root)) {
+            observeShortVideoTimer(ProtectedApp.YOUTUBE, viewerVisible = false)
             // Step aside like for the notification shade: the pop-up is modal,
             // the dimmed feed behind it cannot be scrolled, and its own
             // dismissal brings YouTube's main window back into focus.
@@ -7846,11 +8041,19 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         val collectStarted = SystemClock.uptimeMillis()
         val signals = collectYouTubeCurtainSignals(root)
         val applyStarted = SystemClock.uptimeMillis()
+        observeShortVideoTimer(
+            ProtectedApp.YOUTUBE,
+            viewerVisible = signals.screen == YouTubeCurtainScreen.SHORTS && !signals.safeBottomSheetOpen
+        )
         applyYouTubeSurfaceProtection(signals)
         if (ProtectionFlightRecorder.ENABLED) {
             val done = SystemClock.uptimeMillis()
             if (done - collectStarted >= 40L) ProtectionFlightRecorder.record(this, "youtube.scan.split",
                 "collectMs=${applyStarted - collectStarted} applyMs=${done - applyStarted}")
+        }
+        if (DailyShortVideoTimer.minutes(shortVideoTimerPrefs, ProtectedApp.YOUTUBE) > 0) {
+            youtubeShortsSession.clear()
+            return
         }
         if (ProtectionPreferences.getMode(this, ProtectedApp.YOUTUBE) == ProtectionMode.STRICT) return
         val decision = youtubeShortsSession.observe(
@@ -8022,11 +8225,13 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             recentTabClick = now < youtubeShortsTabClickUntil,
             selected = signals.selectedDestination,
             shortsVisible = signals.shortsVisible)
-        val blockedShorts = signals.screen == YouTubeCurtainScreen.SHORTS &&
-            YouTubeShortsPolicy.shouldBlockEntry(
+        val shortsRemaining = shortVideoTimer.remainingMillis(ProtectedApp.YOUTUBE)
+        val blockShortsEntry = shortsRemaining?.let { it == 0L }
+            ?: YouTubeShortsPolicy.shouldBlockEntry(
                 ProtectionPreferences.getMode(this, ProtectedApp.YOUTUBE),
                 fromShortsTab = shortsTabEntry
             )
+        val blockedShorts = signals.screen == YouTubeCurtainScreen.SHORTS && blockShortsEntry
         val effectiveSurface = if (blockedShorts) YouTubeProtectedSurface.HOME else surface
         // Anti-flap: while the active window flips between a leaving allowed
         // page (camera, watch) and the feed, the curtain must not be removed
@@ -8037,7 +8242,9 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         // The You page with its own tab selected is a main tab, not a window
         // flipping away; the settle window kept the Home curtain over it for
         // 0.6 s (Galaxy S23).
-        val definitiveSecondary = signals.screen == YouTubeCurtainScreen.SEARCH ||
+        val definitiveSecondary = (signals.screen == YouTubeCurtainScreen.SHORTS &&
+            shortsRemaining != null && shortsRemaining > 0L) ||
+            signals.screen == YouTubeCurtainScreen.SEARCH ||
             signals.screen == YouTubeCurtainScreen.NOTIFICATIONS ||
             youtubeCurtainState.resolvedOnFullScreenAllowedPage ||
             (signals.screen == YouTubeCurtainScreen.YOU &&
@@ -8102,7 +8309,10 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             isEnglish = isEnglish(),
             preserveBounds = youtubeCurtainState.isPending
         )
-        youtubeOverlay.updateShortsGuard(signals.shortsTabBounds, isEnglish())
+        youtubeOverlay.updateShortsGuard(
+            signals.shortsTabBounds.takeUnless { shortsRemaining != null && shortsRemaining > 0L },
+            isEnglish()
+        )
         youtubeOverlay.updateAllowedLaunchGuards(signals.allowedLaunchBounds, isEnglish())
         youtubeOverlay.updateProtectedNavigationGuards(
             signals.homeTabBounds, signals.subscriptionsTabBounds, isEnglish(),
@@ -8141,6 +8351,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
     }
 
     private fun resetYouTubeProtection() {
+        observeShortVideoTimer(ProtectedApp.YOUTUBE, viewerVisible = false)
         youtubeBlockedAttempt.reset()
         clearYouTubePendingProtectedNavigation()
         cancelYouTubeSurfaceScan()
@@ -8369,6 +8580,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
     }
 
     private fun enterTaskSwitcher(owner: String) {
+        pauseShortVideoTimer()
         if (ProtectionFlightRecorder.ENABLED) {
             ProtectionFlightRecorder.record(this, "task.switcher", "enter owner=$owner")
         }
@@ -10444,6 +10656,9 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         screen: InstagramScreen,
         windowId: Int
     ): InstagramProtectionDecision {
+        if (screen != InstagramScreen.REELS && screen != InstagramScreen.UNKNOWN) {
+            observeShortVideoTimer(ProtectedApp.INSTAGRAM, viewerVisible = false)
+        }
         val previous = instagramStateMachine.currentScreen
         if (screen == InstagramScreen.STORY) {
             // Refreshed by every Story frame; see InstagramBalancedReelIngress.STORY_REEL.
@@ -10556,12 +10771,13 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         val decision = instagramStateMachine.observe(screen, windowId,
             // Strict never allows; Balanced allows only the viewer window the
             // chosen Reel was verified in (not a Reel opened on top of it).
-            allowChosenReel = !instagramStoriesBlocked() &&
+            allowChosenReel = shortVideoAllowedByTimer(ProtectedApp.INSTAGRAM) ||
+                (!instagramStoriesBlocked() &&
                 InstagramBalancedReelIngressPolicy.keepsVerifiedSession(
                     ProtectionMode.BALANCED, instagramReelsSession.watching,
                     instagramReelsSession.exiting, viewerWindowId = windowId,
                     verifiedWindowId = instagramReelsVerifiedWindowId,
-                    rebindAllowed = SystemClock.uptimeMillis() < instagramReelWindowRebindUntil),
+                    rebindAllowed = SystemClock.uptimeMillis() < instagramReelWindowRebindUntil)),
             allowProfile = !instagramProfilePostsBlocked(),
             allowChosenProfilePost = instagramBalancedProfilePost.watching ||
                 instagramBalancedNotificationPostWatching,
@@ -11045,6 +11261,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
     }
 
     private fun suspendInstagramProtection(destination: String? = null) {
+        observeShortVideoTimer(ProtectedApp.INSTAGRAM, viewerVisible = false)
         stopSearchInputObservation()
         // Any visit outside Instagram (shade, Recents, home, another app) can
         // return to the same viewer; an allowed Balanced Reel must survive it.
@@ -11268,6 +11485,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
+        stopShortVideoTimerMonitoring()
         if (ProtectionFlightRecorder.ENABLED) {
             ProtectionFlightRecorder.record(this, "service.unbind")
         }
@@ -11283,6 +11501,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
     }
 
     override fun onDestroy() {
+        stopShortVideoTimerMonitoring()
         if (searchInputDispatcher.isInitialized()) searchInputDispatcher.value.close()
         if (searchInputThread.isInitialized()) searchInputThread.value.quitSafely()
         if (ProtectionFlightRecorder.ENABLED) {

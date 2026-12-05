@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AwayDoomscrollin\'</string>
-    <string name="accessibility_service_description">AwayDoomscrollin\' examines accessibility text and labels, view identifiers, window changes, taps and scroll events on your device to recognize protected feeds and short videos in Instagram, TikTok and YouTube. It can show curtains in Instagram and YouTube and perform specific, rule-based Back, tap and scroll actions on protected screens. Screen information is processed only on your device and never sent to a server. On-screen text is not saved; a short troubleshooting log stays on the device only if you turn it on in About. Optional usage-data sharing is a separate choice. Changes to other apps\' interfaces can affect detection.</string>
+    <string name="app_name">AntiDoomscroll</string>
+    <string name="short_video_timer_reels">Daily Reels timer</string>
+    <string name="short_video_timer_shorts">Daily Shorts timer</string>
+    <string name="short_video_timer_description">Choose 1 to 1,440 minutes per day. Time counts while the video viewer is open and the app is in front. The allowance resets at local midnight.</string>
+    <string name="short_video_timer_minutes">Daily minutes</string>
+    <string name="short_video_timer_remaining">%1$d min left of %2$d min today</string>
+    <string name="short_video_timer_reached">Daily limit reached</string>
+    <string name="short_video_timer_save">Save</string>
+    <string name="accessibility_service_description">AntiDoomscroll examines accessibility text and labels, view identifiers, window changes, taps and scroll events on your device to recognize protected feeds and short videos in Instagram, TikTok and YouTube. It can show curtains in Instagram and YouTube and perform specific, rule-based Back, tap and scroll actions on protected screens. Screen information is processed only on your device and never sent to a server. On-screen text is not saved; a short troubleshooting log stays on the device only if you turn it on in About. Optional usage-data sharing is a separate choice. Changes to other apps\' interfaces can affect detection.</string>
     <string name="main_your_preference_could_not_be_saved">Your preference could not be saved. Please try again.</string>
     <string name="main_accessibility_access">Accessibility access</string>
     <string name="main_agree_and_open_settings">Agree and open settings</string>
@@ -25,9 +32,9 @@
     <string name="main_continue_without_permission">Continue without permission</string>
     <string name="main_start_setup">Start setup →</string>
     <string name="main_next">Next →</string>
-    <string name="main_why_awaydoomscrollin">Why AwayDoomscrollin\'?</string>
+    <string name="main_why_awaydoomscrollin">Why AntiDoomscroll?</string>
     <string name="main_on_device_protection_for_feeds_and">On-device protection for feeds and short videos</string>
-    <string name="main_why_not_just_use_a_timer">Why not just use a timer?</string>
+    <string name="main_why_not_just_use_a_timer">How do the timers work?</string>
     <string name="main_communication_stays_available">Communication stays available</string>
     <string name="main_any_language">Any language</string>
     <string name="main_works_whatever_language_your_apps_use">Works whatever language your apps use.</string>
@@ -187,7 +194,7 @@
     <string name="logcard_delete_this_log">Delete this log?</string>
     <string name="logcard_delete">Delete</string>
     <string name="logcard_cancel">Cancel</string>
-    <string name="logcard_awaydoomscrollin_troubleshooting_log">AwayDoomscrollin\' troubleshooting log</string>
+    <string name="logcard_awaydoomscrollin_troubleshooting_log">AntiDoomscroll troubleshooting log</string>
     <string name="yt_open_you">Open You</string>
     <string name="yt_open_search">Open Search</string>
     <string name="yt_open_notifications">Open Notifications</string>
@@ -228,13 +235,13 @@
     <string name="curtain_yt_title">YouTube feed is off</string>
     <string name="curtain_yt_subscriptions_open">Subscriptions, search and the You tab are open.</string>
     <string name="curtain_yt_search_open">You can search for a video or channel, or open the You tab.</string>
-    <string name="main_you_can_help_us_improve_protection">You can help us improve protection across different phones by sharing an optional pseudonymous usage summary. Sharing is off by default, and protection works without it.\n\nShared: a random installation ID; device brand, model and screen metrics; Android, AwayDoomscrollin\', Instagram, TikTok and YouTube versions; total and per-app intervention counts; measured visibility time for the Instagram and YouTube protection curtains. Curtain time is not blocked-video duration or an estimate of time saved.\n\nNever shared: your name, email address, messages, text you type, passwords, screenshots, videos, video titles or links, channel information, browsing history, or individual tap and swipe records.\n\nThe server keeps the latest active snapshot for up to 90 days. Encrypted local backups use a separate 14-day rotation. Turning sharing off stops new reports, though a request already in progress may finish.</string>
-    <string name="main_awaydoomscrollin_needs_accessibility_access_to_r">AwayDoomscrollin\' needs Accessibility access to recognize the feeds and short videos you choose to protect in Instagram, TikTok and YouTube.\n\nInstagram search and typing remain available while suggested feeds are covered.\n\nIn those apps, it examines accessibility text and labels, view identifiers, window changes, taps and scroll events on your device. It uses this information to place curtains in Instagram and YouTube and to perform specific, rule-based Back, tap and scroll actions on protected screens. If you turn on Open in Messages, it also taps Instagram\'s Messages button when Instagram opens on Home.\n\nThis screen information is processed only on your device and is never sent to a server. Text, labels and view identifiers are not saved; if you turn on the troubleshooting log in About, a short record of what protection did stays on your device for 24 hours, and sharing it is up to you. Messages, passwords, photos, screenshots and typed text are not included in optional usage reports. You can continue without granting access; protection will remain off.</string>
-    <string name="main_settings_accessibility_downloaded_services_awayd">Settings &gt; Accessibility &gt; Downloaded services &gt; AwayDoomscrollin\'</string>
-    <string name="main_settings_additional_settings_accessibility_downl">Settings &gt; Additional settings &gt; Accessibility &gt; Downloaded apps &gt; AwayDoomscrollin\'</string>
-    <string name="main_settings_accessibility_installed_apps_awaydoomsc">Settings &gt; Accessibility &gt; Installed apps &gt; AwayDoomscrollin\'</string>
-    <string name="main_settings_shortcuts_accessibility_accessibility_d">Settings &gt; Shortcuts &amp; accessibility &gt; Accessibility &gt; Downloaded apps &gt; AwayDoomscrollin\'</string>
-    <string name="main_settings_accessibility_downloaded_apps_or_instal">Settings &gt; Accessibility &gt; Downloaded apps (or Installed services) &gt; AwayDoomscrollin\'</string>
+    <string name="main_you_can_help_us_improve_protection">You can help us improve protection across different phones by sharing an optional pseudonymous usage summary. Sharing is off by default, and protection works without it.\n\nShared: a random installation ID; device brand, model and screen metrics; Android, AntiDoomscroll, Instagram, TikTok and YouTube versions; total and per-app intervention counts; measured visibility time for the Instagram and YouTube protection curtains. Curtain time is not blocked-video duration or an estimate of time saved.\n\nNever shared: your name, email address, messages, text you type, passwords, screenshots, videos, video titles or links, channel information, browsing history, or individual tap and swipe records.\n\nThe server keeps the latest active snapshot for up to 90 days. Encrypted local backups use a separate 14-day rotation. Turning sharing off stops new reports, though a request already in progress may finish.</string>
+    <string name="main_awaydoomscrollin_needs_accessibility_access_to_r">AntiDoomscroll needs Accessibility access to recognize the feeds and short videos you choose to protect in Instagram, TikTok and YouTube.\n\nInstagram search and typing remain available while suggested feeds are covered.\n\nIn those apps, it examines accessibility text and labels, view identifiers, window changes, taps and scroll events on your device. It uses this information to place curtains in Instagram and YouTube and to perform specific, rule-based Back, tap and scroll actions on protected screens. If you turn on Open in Messages, it also taps Instagram\'s Messages button when Instagram opens on Home.\n\nThis screen information is processed only on your device and is never sent to a server. Text, labels and view identifiers are not saved; if you turn on the troubleshooting log in About, a short record of what protection did stays on your device for 24 hours, and sharing it is up to you. Messages, passwords, photos, screenshots and typed text are not included in optional usage reports. You can continue without granting access; protection will remain off.</string>
+    <string name="main_settings_accessibility_downloaded_services_awayd">Settings &gt; Accessibility &gt; Downloaded services &gt; AntiDoomscroll</string>
+    <string name="main_settings_additional_settings_accessibility_downl">Settings &gt; Additional settings &gt; Accessibility &gt; Downloaded apps &gt; AntiDoomscroll</string>
+    <string name="main_settings_accessibility_installed_apps_awaydoomsc">Settings &gt; Accessibility &gt; Installed apps &gt; AntiDoomscroll</string>
+    <string name="main_settings_shortcuts_accessibility_accessibility_d">Settings &gt; Shortcuts &amp; accessibility &gt; Accessibility &gt; Downloaded apps &gt; AntiDoomscroll</string>
+    <string name="main_settings_accessibility_downloaded_apps_or_instal">Settings &gt; Accessibility &gt; Downloaded apps (or Installed services) &gt; AntiDoomscroll</string>
     <string name="main_tip_in_settings_find_it_under">Tip: In Settings, find it under \"Downloaded services\".</string>
     <string name="main_tip_in_settings_find_it_under_2">Tip: In Settings, find it under \"Downloaded apps\".</string>
     <string name="main_tip_in_settings_find_it_under_3">Tip: In Settings, find it under \"Installed apps\".</string>
@@ -242,13 +249,13 @@
     <string name="main_instagram_and_youtube_now_have_two">Instagram and YouTube now have two protection modes:\n\n• Balanced: you can watch one Reel or Short you choose, but not move on to the next. On Instagram, profile posts and Saved lists stay open.\n\n• Strict: Reels and Shorts are blocked completely. On Instagram, profile posts and Saved lists are closed and Stories are blocked.\n\nAfter the update, both apps started in Balanced. On Instagram, Strict is closest to the previous version.\n\nOn YouTube, Home is covered in both modes. Subscriptions stay open in Balanced and are covered in Strict.</string>
     <string name="main_on_phones_such_as_xiaomi_poco">Some phones stop protection in the background. Allow it to run in the background so it stays on.</string>
     <string name="main_not_on_this_phone_install_it">Not on this phone. Install it and protection can be turned on here.</string>
-    <string name="main_a_timer_limits_how_long_you">A timer limits how long you use an app. AwayDoomscrollin\' takes a different approach: it blocks supported feeds and short-video loops while keeping purposeful use available.</string>
+    <string name="main_a_timer_limits_how_long_you">AntiDoomscroll can cover distracting feeds or give Reels and Shorts a daily allowance. Messages, search and long videos stay available.</string>
     <string name="main_messages_search_and_youtube_long_videos">Messages, search and YouTube long videos remain available. Choose Strict or Balanced for Instagram and YouTube; Stories and selected short videos depend on your mode.</string>
     <string name="main_during_the_covid_19_pandemic_i">During the COVID-19 pandemic, I started spending almost all day on my computer or phone. Life outside felt complicated. Gaming or scrolling for hours felt easier and safer than socializing. Looking back, I think I was trying to escape real life.</string>
     <string name="main_i_realized_that_short_content_habits">I realized that short-content habits were taking more time and attention than I wanted.\n\nI wanted a clearer boundary that would help me get back to my studies and my goals.</string>
     <string name="main_even_when_i_was_busy_with">Even when I was busy with something else, I\'d find myself opening short videos without thinking. I built AwayDoomscrollin\' under Resolve Community to create a clear boundary that holds even on tired days. I use it myself, and it keeps improving through testing and feedback from people who use it.</string>
     <string name="main_feeds_automatically_load_the_next_item">• Feeds automatically load the next item.\n• Watch time and interactions can be used to personalize what appears next.\n• Because there is no natural stopping point, a short visit can last longer than intended.</string>
-    <string name="main_awaydoomscrollin_was_created_to_make_room">AwayDoomscrollin\' was created to make room for study, work and intentional time. Protection is a tool; you can review its scope and choose the apps that fit your needs.</string>
+    <string name="main_awaydoomscrollin_was_created_to_make_room">AntiDoomscroll was created to make room for study, work and intentional time. Protection is a tool; you can review its scope and choose the apps that fit your needs.</string>
     <string name="main_screen_information_is_processed_on_your">Screen information is processed on your device and never sent to a server; a short troubleshooting log stays on the phone only if you turn it on in About. Optional usage-data sharing is a separate choice. App or Android updates can affect detection.</string>
     <string name="main_protection_takes_you_out_of_the">Protection takes you out of the video feed instead of covering it, so TikTok has no modes.</string>
     <string name="main_here_s_what_protection_covers_and">Here\'s what protection covers and how your information is handled:</string>
@@ -260,7 +267,7 @@
     <string name="main_break_the_scrolling_loop_without_losing">Break the scrolling loop without losing touch. Messaging, search and long videos stay available.</string>
     <string name="main_review_setup_steps_protection_modes_and">Review setup steps, protection modes and permissions</string>
     <string name="main_if_you_turn_this_on_a_2">If you turn this on, a random installation ID, device and app information, intervention counts, and measured Instagram and YouTube curtain time are shared. Messages and screen content are never included.</string>
-    <string name="main_turn_on_accessibility_so_awaydoomscrollin_can">Turn on Accessibility so AwayDoomscrollin\' can protect you automatically.</string>
+    <string name="main_turn_on_accessibility_so_awaydoomscrollin_can">Turn on Accessibility so AntiDoomscroll can protect you automatically.</string>
     <string name="main_x_short_content_protection_will_be">%1$s short-content protection will be disabled. Your current daily streak will reset to 0.</string>
     <string name="main_choose_apps_you_want_to_protect">Choose apps you want to protect</string>
     <string name="main_what_is_covered_and_what_stays">What is covered and what stays open in Instagram, TikTok and YouTube.</string>
@@ -273,10 +280,10 @@
     <string name="logcard_even_with_usage_data_sharing_turned">Even with usage data sharing turned on, this log is never sent anywhere unless you send it yourself. It covers only the last 24 hours and doesn\'t include names, messages or on-screen text.</string>
     <string name="logcard_you_can_now_paste_it_into">You can now paste it into your email.</string>
     <string name="logcard_everything_recorded_so_far_will_be">Everything recorded so far will be removed from this phone. New events will still be recorded.</string>
-    <string name="yt_awaydoomscrollin_shorts_feed_blocked">AwayDoomscrollin\': Shorts feed blocked</string>
-    <string name="yt_awaydoomscrollin_safely_return_to_protected_yout">AwayDoomscrollin\': safely return to protected YouTube feed</string>
-    <string name="ig_awaydoomscrollin_reels_blocked">AwayDoomscrollin\': Reels blocked</string>
-    <string name="ig_awaydoomscrollin_protected_content_transition">AwayDoomscrollin\': protected content transition</string>
+    <string name="yt_awaydoomscrollin_shorts_feed_blocked">AntiDoomscroll: Shorts feed blocked</string>
+    <string name="yt_awaydoomscrollin_safely_return_to_protected_yout">AntiDoomscroll: safely return to protected YouTube feed</string>
+    <string name="ig_awaydoomscrollin_reels_blocked">AntiDoomscroll: Reels blocked</string>
+    <string name="ig_awaydoomscrollin_protected_content_transition">AntiDoomscroll: protected content transition</string>
     <!-- Counts: Android picks the right form per language (Russian has one/few/many). -->
     <plurals name="blocks_count">
         <item quantity="one">%d block</item>
@@ -407,7 +414,7 @@
     <string name="duration_hours_minutes">%1$d hr %2$d min</string>
     <!-- Status notifications. -->
     <string name="notif_protection_active_title">Protection active</string>
-    <string name="notif_protection_active_text">AwayDoomscrollin\' is protecting the feeds you selected in Instagram, TikTok and YouTube.</string>
+    <string name="notif_protection_active_text">AntiDoomscroll is protecting the feeds you selected in Instagram, TikTok and YouTube.</string>
     <string name="notif_protection_stopped_title">Protection is not running</string>
     <string name="notif_protection_stopped_text">Protection is disabled. If not re-enabled, your daily streak will reset in 24 hours.</string>
     <string name="main_battery_allowed">Allowed</string>
@@ -416,8 +423,8 @@
     <string name="logcard_on_hint">If something isn\'t working as expected, copy this log and paste it into an email.</string>
     <string name="logcard_copy_log">Copy log</string>
     <!-- Accessibility labels of the tap guards over protected YouTube tabs. -->
-    <string name="yt_guard_open_home">AwayDoomscrollin\': open protected Home feed</string>
-    <string name="yt_guard_open_subscriptions">AwayDoomscrollin\': open protected Subscriptions feed</string>
+    <string name="yt_guard_open_home">AntiDoomscroll: open protected Home feed</string>
+    <string name="yt_guard_open_subscriptions">AntiDoomscroll: open protected Subscriptions feed</string>
     <string name="nav_about">About</string>
     <string name="notif_channel_stopped_name">Protection stopped</string>
     <string name="notif_channel_stopped_desc">Alerts you with a vibration when protection stops running.</string>
@@ -431,7 +438,7 @@
     <string name="main_feedback_reply_note">We usually reply within a day, to the email address you send this from. Please keep an eye on that inbox, and on Spam, so you don\'t miss it.</string>
     <string name="main_feedback_attach_log">Attach the troubleshooting log (recommended)</string>
     <string name="main_feedback_log_off_note">The troubleshooting log is off, so there is nothing to attach yet. Turn it on in About, and send us a report after the problem happens again.</string>
-    <string name="main_protection_stuck_hint">Android stopped protection in the background, but its switch still shows on. In Accessibility, turn AwayDoomscrollin\' off and on again.</string>
+    <string name="main_protection_stuck_hint">Android stopped protection in the background, but its switch still shows on. In Accessibility, turn AntiDoomscroll off and on again.</string>
     <string name="main_xiaomi_autostart_note">Also turn on Autostart. Without it, protection does not come back by itself after the phone clears apps.</string>
     <string name="main_xiaomi_autostart_button">Turn on Autostart</string>
     <string name="main_xiaomi_autostart_home">On Xiaomi phones, you may run into problems if Autostart is off. We strongly recommend turning it on.</string>

@@ -1,41 +1,29 @@
-<p align="center">
-  <img src="assets/logo.png" alt="AwayDoomscrollin' logo" width="120"/>
-</p>
+# AntiDoomscroll
 
-<h1 align="center">AwayDoomscrollin'</h1>
+Daily time limits for Instagram Reels and YouTube Shorts on Android, based on
+[AwayDoomscrollin' v1.5.1](https://github.com/ResolveCommunity/AwayDoomscrollin/tree/v1.5.1)
+by Resolve Community.
 
-<p align="center">
-  An open-source Android app that covers short-video feeds in Instagram and YouTube
-  and interrupts feed scrolling in TikTok.<br/>
-  <a href="https://awaydoomscrollin.com">awaydoomscrollin.com</a>
-</p>
+## Daily timers
 
-<p align="center">
-  <a href="https://github.com/resolvecommunity/AwayDoomscrollin/releases/latest"><img src="https://img.shields.io/github/v/release/ResolveCommunity/AwayDoomscrollin?label=release" alt="Latest release"/></a>
-  <a href="https://f-droid.org/packages/com.resolvecommunity.awaydoomscrollin/"><img src="https://img.shields.io/f-droid/v/com.resolvecommunity.awaydoomscrollin" alt="F-Droid"/></a>
-  <a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue.svg" alt="License: GPL-3.0-only"/></a>
-  <a href="https://www.bestpractices.dev/projects/14458"><img src="https://www.bestpractices.dev/projects/14458/badge" alt="OpenSSF Best Practices"/></a>
-</p>
+1. Enable Accessibility protection and turn on Instagram or YouTube protection.
+2. Open **Apps** and select **Daily Reels timer** or **Daily Shorts timer**.
+3. Enter a daily limit of 1 to 1,440 minutes and save it.
 
-<p align="center">
-  <img src="fastlane/metadata/android/en-US/images/featureGraphic.png" alt="AwayDoomscrollin' feature graphic" width="640"/>
-</p>
+Each timer counts time in its short-video viewer while the app is in the
+foreground. Usage is stored on the device and resets at local midnight. When
+time runs out, AntiDoomscroll blocks the short-video tab and exits detected
+short-video viewers. An enabled timer takes precedence over the selected
+mode for Reels or Shorts. Turning the timer off restores that mode's usual
+short-video protection. TikTok keeps its existing protection.
 
-## About
-
-AwayDoomscrollin' is a digital wellbeing app for people who want to keep using
-Instagram, YouTube and TikTok for messages, search and things they chose to
-watch, without getting pulled into endless short-video feeds. It does not set
-time limits. Instead it covers the feeds themselves and stops the move from one
-short video to the next.
-
-The app is in public beta. It relies on accessibility information exposed by
-other apps, so updates to those apps, Android or the phone's software can delay
-detection or cause missed or incorrect detections.
+The timers and other protection features rely on accessibility information.
+Updates to the apps, Android, or the phone's software can affect detection.
 
 ## What it covers
 
-Instagram and YouTube have two modes. TikTok has a single protection setting.
+Instagram and YouTube have two baseline modes. An enabled timer replaces the
+short-video rules below. TikTok has a single protection setting.
 
 | App | Both modes | Balanced | Strict |
 |---|---|---|---|
@@ -69,7 +57,7 @@ or not anything was blocked. These stay on the device.
 
 Some phones end apps in the background, and Android then leaves protection
 off. If that happens, a "Protection is not running" notification appears about
-a minute later; turning AwayDoomscrollin' off and on in Accessibility settings
+a minute later; turning AntiDoomscroll off and on in Accessibility settings
 brings protection back. Protection is also checked again after the phone
 restarts or the app updates.
 
@@ -80,31 +68,17 @@ and the notification leads to Autostart.
 
 ## Installation
 
-Requires Android 8.0 or newer.
-
-- **F-Droid:** [f-droid.org/packages/com.resolvecommunity.awaydoomscrollin](https://f-droid.org/packages/com.resolvecommunity.awaydoomscrollin/)
-- **Google Play:** [play.google.com/store/apps/details?id=com.resolvecommunity.awaydoomscrollin](https://play.google.com/store/apps/details?id=com.resolvecommunity.awaydoomscrollin)
-- **GitHub:** signed APKs on the [releases page](https://github.com/resolvecommunity/AwayDoomscrollin/releases/latest)
-
-GitHub and F-Droid builds are signed with the same key. Its SHA-256 certificate
-fingerprint is:
-
-```
-c59c79a593d1e026f92f5ab264626dfc0799046df6b7ee83b254863db8ab8716
-```
-
-You can compare it with the output of `apksigner verify --print-certs` for a
-downloaded APK. The Google Play build uses Play App Signing and may not match
-this fingerprint; switching between the Play build and a GitHub or F-Droid build
-can require uninstalling first.
+Requires Android 8.0 or newer. Build the debug APK from source for local
+testing. AntiDoomscroll uses its own application ID and can be installed
+alongside AwayDoomscrollin'.
 
 ### Turning on accessibility for an APK installed outside a store
 
 Android 13 and newer restrict accessibility access for apps installed from an
-APK file. If the AwayDoomscrollin' switch is greyed out in Accessibility
+APK file. If the AntiDoomscroll switch is greyed out in Accessibility
 settings:
 
-1. Open **Settings > Apps > AwayDoomscrollin'**.
+1. Open **Settings > Apps > AntiDoomscroll**.
 2. Tap the three-dot menu in the top-right corner and choose **Allow restricted settings**.
 3. Confirm with your PIN or fingerprint, then turn the service on in Accessibility settings.
 
@@ -114,6 +88,7 @@ Menu names differ between phone makers. Step-by-step guides are available in
 
 ## Privacy
 
+- Daily time allowances and usage are stored on the device.
 - Screen information is read through Android's Accessibility Service and
   processed in memory on the device. The app does not take screenshots, record
   the screen or log keystrokes. It does not save on-screen text, and it does
@@ -147,8 +122,8 @@ is collected and how long it is kept.
 Requirements: Android SDK 36, JDK 17.
 
 ```bash
-git clone https://github.com/resolvecommunity/AwayDoomscrollin.git
-cd AwayDoomscrollin
+git clone https://github.com/ikimodev/AntiDoomscroll.git
+cd AntiDoomscroll
 ./gradlew assembleDebug
 ```
 
@@ -156,13 +131,13 @@ On Windows, use `gradlew.bat assembleDebug`. The debug APK is written to
 `app/build/outputs/apk/debug/app-debug.apk` and uses a separate `.debug`
 application ID, so it can be installed next to a release build.
 
-Run `./gradlew testDebugUnitTest testReleaseUnitTest` for the Instagram search
-regression tests.
+Run `./gradlew testDebugUnitTest testReleaseUnitTest` for the daily timer and
+Instagram search regression tests.
 
 Release builds need a signing key. A release APK built without one is unsigned
 and only useful as a build check.
 
-Changes in the current version are listed in the
+Changes in the upstream release are listed in the
 [v1.5.1 release notes](RELEASE_NOTES.md).
 
 ## Contributing and security

@@ -3303,7 +3303,7 @@ fun FeedbackSubmissionDialog(
                     if (!isFormValid) return@Button
 
                     val currentCat = categories[selectedCategoryIndex].third
-                    val subject = "AwayDoomscrollin' [$currentCat] - $manufacturer $model"
+                    val subject = "${AppText.get(R.string.app_name)} [$currentCat] - $manufacturer $model"
                     val message = AppText.get(R.string.main_category_x_user_message_x_device, currentCat, feedbackText, manufacturer, model, Build.VERSION.RELEASE, Build.VERSION.SDK_INT, appVersionName)
                     // Only when the user ticked the box, and only in the draft:
                     // nothing leaves the phone unless they send the email.
@@ -3542,7 +3542,7 @@ fun AboutScreen(
 
                         Column {
                             Text(
-                                text = "AwayDoomscrollin'",
+                                text = AppText.get(R.string.app_name),
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = Color.White
@@ -6738,6 +6738,7 @@ fun BorderlessTargetAppsList(
                     isInstagramSettingsOpen, onInstagramSettingsClick, Color(0xFFE1306C)) {
                     InstagramModeSettingsCard(isEn, instagramMode, onInstagramModeChange)
                 }
+                ShortVideoTimerSettings(ProtectedApp.INSTAGRAM, Color(0xFFE1306C))
                 InstagramOpenInMessagesRow(isEn)
             }
         }
@@ -6779,6 +6780,7 @@ fun BorderlessTargetAppsList(
                         onModeChange = onYoutubeModeChange
                     )
                 }
+                ShortVideoTimerSettings(ProtectedApp.YOUTUBE, Color(0xFFFF5555))
             }
         }
 
