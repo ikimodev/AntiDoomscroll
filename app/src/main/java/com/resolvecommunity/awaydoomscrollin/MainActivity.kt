@@ -6761,6 +6761,12 @@ fun BorderlessTargetAppsList(
                 isBeta = true,
                 onCheckedChange = { onToggleApp("tiktok", it) }
             )
+            if (isTiktokEnabled) {
+                ShortVideoTimerSettings(
+                    ProtectedApp.TIKTOK, Color(0xFF00F2FE),
+                    isProtectionRunning, onRequestAccessibility
+                )
+            }
         }
 
         // Item 3: YouTube Shorts

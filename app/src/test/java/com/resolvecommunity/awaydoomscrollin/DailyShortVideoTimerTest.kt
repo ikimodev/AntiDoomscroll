@@ -93,4 +93,31 @@ class DailyShortVideoTimerTest {
         DailyShortVideoTimer.setMinutes(prefs, reels, 2)
         assertEquals(90_000L, timer.remainingMillis(reels))
     }
+
+    @Test
+    fun tiktokChargesOnlyItsOwnViewerAndStopsAtTheDailyLimit() {
+        val tiktok = ProtectedApp.TIKTOK
+        DailyShortVideoTimer.setMinutes(prefs, tiktok, 1)
+        DailyShortVideoTimer.setMinutes(prefs, reels, 1)
+        val timer = timer()
+        timer.observe(tiktok, viewerVisible = true)
+        advance(25)
+        timer.observe(tiktok, viewerVisible = false)
+        advance(120)
+        assertEquals(35_000L, timer.remainingMillis(tiktok))
+        assertEquals(60_000L, timer.remainingMillis(reels))
+        timer.observe(tiktok, viewerVisible = true)
+        advance(35)
+        timer.observe(tiktok, viewerVisible = true)
+        assertEquals(0L, timer.remainingMillis(tiktok))
+        assertNull(timer.watching)
+    }
+
+    @Test
+    fun aPreviouslySaved24HourLimitKeepsItsBudgetUntilItIsEdited() {
+        prefs.edit().putInt("short_video_limit_is_instagram_enabled", 1440).apply()
+        assertEquals(86_400_000L, timer().remainingMillis(reels))
+        DailyShortVideoTimer.setMinutes(prefs, reels, DailyShortVideoTimer.MAX_MINUTES)
+        assertEquals(86_340_000L, timer().remainingMillis(reels))
+    }
 }

@@ -129,15 +129,16 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
     private var shortVideoWindowOwner: ProtectedApp? = null
     private var shortVideoExitAt = 0L
     private val shortVideoBlockedAttempt = BlockedAttemptCounter()
+    private val tikTokTimerOverlay by lazy { TikTokTimerOverlay(this) }
     private val shortVideoTimerTick = object : Runnable {
         override fun run() {
             shortVideoTimerTickAt = Long.MAX_VALUE
             val root = rootInActiveWindow
             val foreground = foregroundTimedApp(root)
             if (foreground != shortVideoWindowOwner) {
-                if (foreground == ProtectedApp.INSTAGRAM ||
-                    shortVideoWindowOwner == ProtectedApp.INSTAGRAM) {
-                    updateInstagramStructuralNodeAccess(foreground == ProtectedApp.INSTAGRAM)
+                if (foreground == ProtectedApp.INSTAGRAM || foreground == ProtectedApp.TIKTOK ||
+                    shortVideoWindowOwner == ProtectedApp.INSTAGRAM || shortVideoWindowOwner == ProtectedApp.TIKTOK) {
+                    updateStructuralNodeAccess(foreground == ProtectedApp.INSTAGRAM || foreground == ProtectedApp.TIKTOK)
                 }
                 clearTimedShortVideoWindows()
                 shortVideoWindowOwner = foreground
@@ -171,21 +172,23 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         }
     }
     private val shortVideoTimerSettings = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (DailyShortVideoTimer.isLimitKey(key) || key == ProtectedApp.INSTAGRAM.preferenceKey ||
-            key == ProtectedApp.YOUTUBE.preferenceKey) {
+        if (DailyShortVideoTimer.isLimitKey(key) || ProtectedApp.entries.any { key == it.preferenceKey }) {
             updateTimedShortVideoApps()
         }
     }
 
     private fun updateTimedShortVideoApps() {
         val previous = timedShortVideoApps
-        timedShortVideoApps = listOf(ProtectedApp.INSTAGRAM, ProtectedApp.YOUTUBE).filter { app ->
+        timedShortVideoApps = ProtectedApp.entries.filter { app ->
             ProtectionPreferences.isEnabled(shortVideoTimerPrefs, app) &&
                 DailyShortVideoTimer.minutes(shortVideoTimerPrefs, app) > 0
         }
         if (previous != timedShortVideoApps) {
             if (shortVideoTimer.watching !in timedShortVideoApps) shortVideoTimer.pause()
             clearTimedShortVideoWindows()
+            if (ProtectedApp.TIKTOK in timedShortVideoApps) {
+                mainHandler.removeCallbacks(tikTokFeedExitRetry)
+            }
             if ((ProtectedApp.INSTAGRAM in previous) != (ProtectedApp.INSTAGRAM in timedShortVideoApps)) {
                 hideInstagramProtection()
                 if (ProtectedApp.INSTAGRAM !in timedShortVideoApps) queueInstagramScan(0L)
@@ -207,9 +210,10 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
     private fun foregroundTimedApp(root: AccessibilityNodeInfo?): ProtectedApp? {
         if (root == null || taskSwitcherOwner != null || !shortVideoScreenActive()) return null
         val activePackage = root.packageName?.toString()
-        val app = timedShortVideoApps.firstOrNull { it.packageName == activePackage } ?: return null
+        val app = timedShortVideoApps.firstOrNull { it.owns(activePackage) } ?: return null
         val focusedPackage = focusedNonOverlayPackage()
         if (focusedPackage != null && focusedPackage != activePackage) return null
+        if (app == ProtectedApp.TIKTOK && focusedAppWindowUnreadable()) return null
         if (isTaskSwitcherShowing(root)) return null
         return app
     }
@@ -224,6 +228,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         }
 
         val expired = shortVideoTimer.remainingMillis(app) == 0L
+        var exitViewer = expired
         val viewerVisible = when (app) {
             ProtectedApp.INSTAGRAM -> {
                 val viewer = hasTimedInstagramReelsViewer(root)
@@ -244,13 +249,28 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
                 } else if (youtubeOverlay.isCurtainVisible) youtubeOverlay.hideCurtain()
                 viewer
             }
-            ProtectedApp.TIKTOK -> false
+            ProtectedApp.TIKTOK -> {
+                val layout = scanTikTokLayout(root, viewerOnly = !expired)
+                val pager = layout.feedPagerBounds
+                if (expired && pager != null) {
+                    val covered = showTikTokTimerCurtain(layout, pager)
+                    if (covered && layout.hasFeedNavigation) {
+                        // TikTok launches directly into its feed. Keep Home navigation
+                        // usable when the budget runs out, including after a relaunch.
+                        exitViewer = false
+                        if (shortVideoBlockedAttempt.acceptedIntervention(true)) {
+                            recordIntervention(app.packageName, System.currentTimeMillis())
+                        }
+                    }
+                } else tikTokTimerOverlay.hide()
+                pager != null
+            }
         }
         shortVideoTimer.observe(app, viewerVisible)
         if (!viewerVisible) {
             shortVideoBlockedAttempt.reset()
             shortVideoExitAt = 0L
-        } else if (expired) {
+        } else if (exitViewer) {
             val now = SystemClock.uptimeMillis()
             if (shortVideoExitAt == 0L || now - shortVideoExitAt >= SHORT_VIDEO_EXIT_RETRY_MS) {
                 shortVideoExitAt = now
@@ -272,6 +292,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
                 youtubeOverlay.hideCurtain()
                 youtubeOverlay.updateShortsGuard(null, isEnglish())
             }
+            ProtectedApp.TIKTOK -> tikTokTimerOverlay.hide()
             else -> Unit
         }
         shortVideoWindowOwner = null
@@ -303,7 +324,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
 
     private fun routeTimedShortVideoEvent(packageName: String?): Boolean {
         if (timedShortVideoApps.none { it.packageName == packageName }) return false
-        updateInstagramStructuralNodeAccess(packageName == INSTAGRAM_PACKAGE)
+        updateStructuralNodeAccess(packageName == INSTAGRAM_PACKAGE || packageName == TIKTOK_PACKAGE)
         val delay = shortVideoLastScanAt + SHORT_VIDEO_EVENT_SPACING_MS - SystemClock.uptimeMillis()
         scheduleShortVideoTimerTick(delayMs = delay.coerceAtLeast(0L))
         return true
@@ -1540,7 +1561,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
     override fun onServiceConnected() {
         super.onServiceConnected()
         AppText.init(this)
-        instagramStructuralNodesRequested = null
+        structuralNodesRequested = null
         if (!AccessibilityConsent.isAccepted(this)) {
             Log.w(TAG, "Accessibility service disabled: in-app disclosure has not been accepted")
             disableSelf()
@@ -1607,7 +1628,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             val root = rootInActiveWindow ?: return@postDelayed
             when (root.packageName?.toString()) {
                 INSTAGRAM_PACKAGE -> {
-                    updateInstagramStructuralNodeAccess(true)
+                    updateStructuralNodeAccess(true)
                     queueInstagramScan(0L)
                 }
                 YOUTUBE_PACKAGE -> queueYouTubeSurfaceScan(0L)
@@ -1770,7 +1791,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             // curtain; do not pay a remote root query for every event.
             rootInActiveWindow?.let(::resumeInstagramNotificationShade)
         }
-        updateInstagramStructuralNodeAccess(packageName == INSTAGRAM_PACKAGE)
+        updateStructuralNodeAccess(packageName == INSTAGRAM_PACKAGE)
         val returningToInstagram = packageName == INSTAGRAM_PACKAGE && lastPackage != INSTAGRAM_PACKAGE
         val returningToYouTube = packageName == YOUTUBE_PACKAGE && lastPackage != YOUTUBE_PACKAGE
         // Suspend once when Instagram is left, not for every YouTube/TikTok
@@ -7090,6 +7111,8 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
     // still foregrounded and press Back once more so the first scroll deterministically exits.
     // A video opened from a profile or search returns there after the first Back instead.
     private val tikTokFeedExitRetry = Runnable {
+        if (ProtectedApp.TIKTOK in timedShortVideoApps ||
+            !ProtectionPreferences.isEnabled(this, ProtectedApp.TIKTOK)) return@Runnable
         val root = rootInActiveWindow ?: return@Runnable
         if (!ProtectedApp.TIKTOK.owns(root.packageName?.toString())) return@Runnable
         if (scanTikTokLayout(root).feedPagerVisible) {
@@ -7128,11 +7151,26 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
     }
 
     private class TikTokLayout(
-        val feedPagerVisible: Boolean,
+        val feedPagerBounds: Rect?,
+        val bottomBarTop: Int?,
+        val topTabsBottom: Int?,
         val homeTabSelected: Boolean,
         val topTabs: List<AccessibilityNodeInfo>,
         val selectedTopTab: Int
-    )
+    ) {
+        val feedPagerVisible: Boolean get() = feedPagerBounds != null
+        val hasFeedNavigation: Boolean get() = bottomBarTop != null || topTabs.isNotEmpty()
+    }
+
+    private fun showTikTokTimerCurtain(layout: TikTokLayout, pager: Rect): Boolean {
+        val bounds = Rect(pager)
+        if (layout.hasFeedNavigation) {
+            val screen = currentDisplayBounds()
+            bounds.top = maxOf(bounds.top, layout.topTabsBottom ?: (screen.top + statusBarInset() + dp(56)))
+            bounds.bottom = minOf(bounds.bottom, layout.bottomBarTop ?: (screen.bottom - tappableBottomInset() - dp(60)))
+        }
+        return tikTokTimerOverlay.show(bounds)
+    }
 
     /**
      * One bounded walk for the structure both checks need: whether a fullscreen
@@ -7140,13 +7178,18 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
      * is selected, and the top feed tab strip (the horizontal scroller near the
      * top of the screen) with its selected position.
      */
-    private fun scanTikTokLayout(root: AccessibilityNodeInfo): TikTokLayout {
+    private fun scanTikTokLayout(root: AccessibilityNodeInfo, viewerOnly: Boolean = false): TikTokLayout {
         val started = SystemClock.uptimeMillis()
         val screen = currentDisplayBounds()
+        // In three-button navigation, Android's bar sits below TikTok's bottom
+        // tabs. Measure those tabs against the usable screen height.
+        val navigationHeight = if (viewerOnly) screen.height() else
+            screen.height() - tappableBottomInset()
         val bounds = Rect()
-        var feedPagerVisible = false
+        var feedPagerBounds: Rect? = null
         var homeTabSelected = false
-        var bottomBarSeen = false
+        var bottomBarTop: Int? = null
+        var topTabsBottom: Int? = null
         var tabs: List<AccessibilityNodeInfo> = emptyList()
         var selected = -1
         val pending = ArrayDeque<AccessibilityNodeInfo>()
@@ -7158,14 +7201,14 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             visited++
             if (!node.isVisibleToUser) continue
             node.getBoundsInScreen(bounds)
-            if (!bottomBarSeen && node.childCount in 4..6 &&
-                bounds.top >= screen.height() * 0.85
+            if (bottomBarTop == null && !viewerOnly && node.childCount in 4..6 &&
+                bounds.top - screen.top >= navigationHeight * 0.85
             ) {
                 val items = (0 until node.childCount).mapNotNull(node::getChild)
-                if (TikTokSurfacePolicy.isBottomBar(bounds.top, bounds.width(),
-                        items.count { it.isClickable }, screen.width(), screen.height())
+                if (TikTokSurfacePolicy.isBottomBar(bounds.top - screen.top, bounds.width(),
+                        items.count { it.isClickable }, screen.width(), navigationHeight)
                 ) {
-                    bottomBarSeen = true
+                    bottomBarTop = bounds.top
                     homeTabSelected = items.firstOrNull()?.let(::isTikTokTabSelected) == true
                 }
             }
@@ -7175,21 +7218,24 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
                 TikTokSurfacePolicy.isPagerClass(node.className) &&
                 TikTokSurfacePolicy.isFeedPagerBounds(
                     bounds.top, bounds.width(), bounds.height(), screen.width(), screen.height())
-            if (isFeedPager) feedPagerVisible = true
-            if (tabs.isEmpty() && node.className?.toString()?.contains("HorizontalScrollView") == true &&
+            if (isFeedPager && feedPagerBounds == null) {
+                feedPagerBounds = Rect(bounds)
+                if (viewerOnly) break
+            }
+            if (!viewerOnly && tabs.isEmpty() && node.className?.toString()?.contains("HorizontalScrollView") == true &&
                 TikTokSurfacePolicy.isTopTabStrip(bounds.top, screen.height())
             ) {
-                val row = if (node.childCount == 1) node.getChild(0) else node
-                if (row != null) {
-                    tabs = (0 until row.childCount).mapNotNull(row::getChild)
-                    selected = tabs.indexOfFirst(::isTikTokTabSelected)
-                }
+                val row = if (node.childCount == 1) node.getChild(0)?.takeIf { it.childCount > 0 } ?: node
+                    else node
+                tabs = (0 until row.childCount).mapNotNull(row::getChild)
+                selected = tabs.indexOfFirst(::isTikTokTabSelected)
+                if (tabs.isNotEmpty()) topTabsBottom = bounds.bottom
             }
             // Every child read waits for TikTok's UI thread while a video plays
             // (up to 2 s per walk on a Galaxy S9+), so stop once all three are
             // known and never enter the video pages: they hold each video's own
             // controls, not the top tabs or the bottom bar.
-            if (TikTokSurfacePolicy.layoutWalkComplete(feedPagerVisible, bottomBarSeen, tabs.size)) break
+            if (TikTokSurfacePolicy.layoutWalkComplete(feedPagerBounds != null, bottomBarTop != null, tabs.size)) break
             if (isFeedPager) continue
             for (index in 0 until node.childCount) {
                 node.getChild(index)?.let(pending::addLast)
@@ -7198,9 +7244,9 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         if (ProtectionFlightRecorder.ENABLED) {
             val elapsed = SystemClock.uptimeMillis() - started
             if (elapsed >= 24L) ProtectionFlightRecorder.record(this, "tiktok.layout",
-                "visited=$visited elapsedMs=$elapsed pager=$feedPagerVisible bar=$bottomBarSeen tabs=${tabs.size}")
+                "visited=$visited elapsedMs=$elapsed pager=${feedPagerBounds != null} bar=${bottomBarTop != null} tabs=${tabs.size}")
         }
-        return TikTokLayout(feedPagerVisible, homeTabSelected, tabs, selected)
+        return TikTokLayout(feedPagerBounds, bottomBarTop, topTabsBottom, homeTabSelected, tabs, selected)
     }
 
     private fun isTikTokTabSelected(tab: AccessibilityNodeInfo): Boolean {
@@ -9250,7 +9296,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             // intercepting the source row or the destination profile body.
             instagramProfileIngress.begin(SystemClock.uptimeMillis())
             instagramOverlay.updateProfileIngressGuard(null)
-            updateInstagramStructuralNodeAccess(true)
+            updateStructuralNodeAccess(true)
             resetYouTubeProtection()
             trackPackageTransition(INSTAGRAM_PACKAGE)
             exitGate.userClick(event.eventTime)
@@ -9274,7 +9320,7 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
             applyStrictProfileCurtainResult(root, window, it)
         }
         val token = instagramProfileIngress.begin(SystemClock.uptimeMillis())
-        updateInstagramStructuralNodeAccess(true)
+        updateStructuralNodeAccess(true)
         resetYouTubeProtection()
         trackPackageTransition(INSTAGRAM_PACKAGE)
         exitGate.userClick(event.eventTime)
@@ -9485,21 +9531,21 @@ private const val KEY_SAVED_HOME_CURTAIN_TOP = "instagram_home_curtain_top"
         }
     }
 
-    private var instagramStructuralNodesRequested: Boolean? = null
+    private var structuralNodesRequested: Boolean? = null
 
-    private fun updateInstagramStructuralNodeAccess(instagramForeground: Boolean) {
+    private fun updateStructuralNodeAccess(includeStructuralNodes: Boolean) {
         // getServiceInfo() is a synchronous binder call into the accessibility
         // manager, measured at 25-60 ms per event under load. It ran for every
         // event of every protected app; only a real change needs it.
-        if (instagramStructuralNodesRequested == instagramForeground) return
-        instagramStructuralNodesRequested = instagramForeground
+        if (structuralNodesRequested == includeStructuralNodes) return
+        structuralNodesRequested = includeStructuralNodes
         val info = serviceInfo ?: return
         val flag = android.accessibilityservice.AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS
-        val wanted = if (instagramForeground) info.flags or flag else info.flags and flag.inv()
+        val wanted = if (includeStructuralNodes) info.flags or flag else info.flags and flag.inv()
         if (wanted == info.flags) return
         info.flags = wanted
         serviceInfo = info
-        Log.d(TAG, "IG_STRUCTURAL_NODES enabled=$instagramForeground")
+        Log.d(TAG, "Structural accessibility nodes enabled=$includeStructuralNodes")
     }
 
     private fun clearInstagramNotificationIngress() {

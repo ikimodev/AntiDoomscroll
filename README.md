@@ -1,6 +1,6 @@
 # AntiDoomscroll
 
-Daily time limits for Instagram Reels and YouTube Shorts on Android, based on
+Daily time limits for Instagram Reels, YouTube Shorts and TikTok on Android, based on
 [AwayDoomscrollin' v1.5.1](https://github.com/ResolveCommunity/AwayDoomscrollin/tree/v1.5.1)
 by Resolve Community.
 
@@ -8,16 +8,17 @@ by Resolve Community.
 
 ## Daily timers
 
-1. Enable Accessibility protection and turn on Instagram or YouTube protection.
-2. Open **Apps** and select **Daily Reels timer** or **Daily Shorts timer**.
-3. Enter a daily limit of 1 to 1,440 minutes and save it.
+1. Enable Accessibility protection and turn on protection for Instagram, YouTube or TikTok.
+2. Open **Apps** and select the app's daily timer.
+3. Swipe either number row horizontally, or tap an adjacent number. Choose a
+   limit from **00:01** to **23:59** and save it. **00:00** turns the timer off.
 
 Each timer counts time in its short-video viewer while the app is in the
-foreground. Usage is stored on the device and resets at local midnight. When
-time runs out, AntiDoomscroll blocks the short-video tab and exits detected
-short-video viewers. The timer keeps regular feeds, browsing and messages
-available. Turning the timer off restores the selected baseline protection
-mode. TikTok keeps its existing protection.
+foreground. Usage is stored on the device and resets at local midnight.
+When time runs out, AntiDoomscroll blocks detected Reels and Shorts viewers.
+On TikTok, the limit covers the video feed while leaving app navigation
+available. An opened full-screen video closes when the time runs out.
+Turning the timer off restores the app's baseline protection mode.
 
 The Android Accessibility protection service must be active in the background.
 You can close the AntiDoomscroll screen. If the service stops, the timer
@@ -29,7 +30,7 @@ Updates to the apps, Android, or the phone's software can affect detection.
 ## What it covers
 
 Instagram and YouTube have two baseline modes for use with the timer off.
-TikTok has a single protection setting.
+TikTok has one baseline mode.
 
 | App | Both modes | Balanced | Strict |
 |---|---|---|---|
