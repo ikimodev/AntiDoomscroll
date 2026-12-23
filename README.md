@@ -4,7 +4,10 @@ Daily time limits for Instagram Reels, YouTube Shorts and TikTok on Android, bas
 [AwayDoomscrollin' v1.5.1](https://github.com/ResolveCommunity/AwayDoomscrollin/tree/v1.5.1)
 by Resolve Community.
 
-[![Download Android APK](https://img.shields.io/badge/Download-Android_APK-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ikimodev/AntiDoomscroll/releases/download/preview-0.1.1/AntiDoomscroll-0.1.1-debug.apk)
+[![Download Android APK](https://img.shields.io/badge/Download-Android_APK-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ikimodev/AntiDoomscroll/releases/download/preview-0.1.2/AntiDoomscroll-0.1.2-debug.apk)
+
+**Preview 0.1.1 users need a fresh install of 0.1.2** because the signing
+certificate changed. Uninstalling 0.1.1 clears its local settings and usage.
 
 ## Daily timers
 
